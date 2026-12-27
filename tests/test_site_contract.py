@@ -217,3 +217,15 @@ class SiteContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SurveyDataTests(unittest.TestCase):
+    def test_front_page_data_is_consistent(self):
+        survey = ROOT / "assets" / "survey"
+        deaths = json.loads((survey / "map.json").read_text(encoding="utf-8"))["counts"]
+        total = sum(sum(cells) for cells in deaths["all"])
+        parts = sum(sum(sum(cells) for cells in deaths[k]) for k in ("solo", "opening", "shared", "accepted"))
+        self.assertEqual(30456, total)
+        self.assertEqual(total, parts)
+        self.assertEqual(total, json.loads((survey / "findings.json").read_text(encoding="utf-8"))["deaths"])
+        self.assertIn('src="/assets/survey.js', (ROOT / "index.html").read_text(encoding="utf-8"))

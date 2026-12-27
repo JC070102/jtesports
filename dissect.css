@@ -99,7 +99,7 @@ nav ul li a:hover:not(.nav-here) { background: var(--paper-2); color: var(--ink)
   font-style: italic;
   color: var(--ink);
   /* the red marker stroke carries the emphasis */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 22 4, 48 11, 64 7 S 99 3, 117 8' fill='none' stroke='%23f43325' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 100% / 100% 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 22 4, 48 11, 64 7 S 99 3, 117 8' fill='none' stroke='%23a8341a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 100% / 100% 0.16em;
   padding-bottom: 0.18em;
 }
 .dsx-dek {
@@ -151,7 +151,7 @@ nav ul li a:hover:not(.nav-here) { background: var(--paper-2); color: var(--ink)
   padding: 1.4rem 1.4rem 1.1rem;
   background: var(--card);
   border: 1.5px solid var(--ink);
-  box-shadow: 8px 8px 0 rgba(35, 44, 110, 0.16);
+  box-shadow: 8px 8px 0 rgba(23,37,31, 0.16);
 }
 .dsx-featured-radar { width: 100%; }
 .dsx-featured-cap {
@@ -199,7 +199,7 @@ nav ul li a:hover:not(.nav-here) { background: var(--paper-2); color: var(--ink)
 .dsx-role-card {
   background: var(--card);
   border: 1.5px solid var(--ink);
-  box-shadow: 5px 5px 0 rgba(35, 44, 110, 0.12);
+  box-shadow: 5px 5px 0 rgba(23,37,31, 0.12);
   padding: 0 0 0.6rem;
   display: flex;
   flex-direction: column;
@@ -310,15 +310,15 @@ nav ul li a:hover:not(.nav-here) { background: var(--paper-2); color: var(--ink)
 
 /* ── radar SVG (shared by featured + role cards) ── */
 .dsx-radar-svg { display: block; width: 100%; height: auto; }
-.dsx-radar-svg .rd-grid { fill: none; stroke: rgba(35, 44, 110, 0.13); stroke-width: 1; }
-.dsx-radar-svg .rd-grid-mid { stroke: rgba(35, 44, 110, 0.32); stroke-dasharray: 3 3; }
-.dsx-radar-svg .rd-spoke { stroke: rgba(35, 44, 110, 0.10); stroke-width: 1; }
-.dsx-radar-svg .rd-shape-best  { fill: rgba(244, 51, 37, 0.20); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
-.dsx-radar-svg .rd-shape-worst { fill: rgba(35, 44, 110, 0.14); stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+.dsx-radar-svg .rd-grid { fill: none; stroke: rgba(23,37,31, 0.13); stroke-width: 1; }
+.dsx-radar-svg .rd-grid-mid { stroke: rgba(23,37,31, 0.32); stroke-dasharray: 3 3; }
+.dsx-radar-svg .rd-spoke { stroke: rgba(23,37,31, 0.10); stroke-width: 1; }
+.dsx-radar-svg .rd-shape-best  { fill: rgba(168,52,26, 0.20); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.dsx-radar-svg .rd-shape-worst { fill: rgba(23,37,31, 0.14); stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
 .dsx-radar-svg .rd-dot-best  { fill: var(--accent-deep); }
 .dsx-radar-svg .rd-dot-worst { fill: var(--ink-2); }
 .dsx-radar-svg .rd-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Alegreya Sans', monospace;
   font-size: 9.5px;
   fill: var(--ink-2);
   letter-spacing: 0.03em;

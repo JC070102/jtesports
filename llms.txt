@@ -1,5 +1,7 @@
 # JTE Sports
 
+The front page maps where professional players died in 1,054 games, January to August 2026, with four kinds of death and player rates.
+
 > Independent, data-armed analysis and criticism of professional League of Legends, published by JTE Sports. The site includes the CAR Index, supporting charts, methodology, and long-form stories.
 
 ## Start here
