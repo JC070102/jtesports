@@ -53,8 +53,7 @@ body::before {
 nav, .page, footer { position: relative; z-index: 2; }
 
 /* tabular numerals everywhere numbers live */
-.car-td, .car-th, .car-stat-val, .car-zbar-value, .car-lb-value, .car-lb-rank,
-.car-page-count, .car-hero-count, .car-exp-name, .pcar-val, .pcar-meta-val {
+.car-td, .car-th, .car-stat-val, .car-zbar-value, .car-page-count, .car-exp-name, .pcar-val, .pcar-meta-val {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
@@ -516,52 +515,12 @@ nav ul li a:not(.nav-cta):hover::after { width: 100%; }
 /* ============================================================
    HOME — hero, CAR teaser, ticker, writing, about-band
    ============================================================ */
-.hero-headline {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(3.2rem, 6vw, 5rem);
-  letter-spacing: 0.005em;
-  line-height: 0.9;
-}
-.hero-sub { font-family: var(--serif); font-style: italic; }
-.hero-tag, .about-scope-label, .section-label {
+.about-scope-label, .section-label {
   font-family: var(--mono);
   letter-spacing: 0.16em;
 }
 
 /* CAR teaser on home → reads like a live leaderboard chip */
-.car-hero {
-  background: var(--card);
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  box-shadow: 0 18px 50px -34px rgba(35,44,110,0.5);
-}
-.car-hero-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.car-hero-desc { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-2); }
-.car-lb-rank { font-family: var(--display); font-weight: 800; color: var(--muted); }
-.car-lb-name { font-family: var(--display); font-weight: 700; font-size: 15px; }
-.car-lb-team { font-family: var(--mono); font-size: 10px; color: var(--muted); }
-.car-lb-value { font-family: var(--mono); font-weight: 500; color: var(--pos); }
-.car-leaderboard-row {
-  border-bottom: 1px solid var(--hair);
-  transition: padding-left 0.18s var(--ease);
-}
-.car-leaderboard-row:hover { padding-left: 4px; }
-.car-hero-count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-
-.ticker {
-  background: var(--ink);
-  color: var(--paper);
-  border-block: 1px solid var(--rule-strong);
-}
-.ticker .dot { color: var(--accent); }
-.ticker span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; }
 
 .about-hed { font-family: var(--display); font-weight: 800; line-height: 0.95; }
 .about-hed em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
@@ -575,11 +534,6 @@ nav ul li a:not(.nav-cta):hover::after { width: 100%; }
   text-transform: uppercase; border-radius: 1px;
 }
 .piece-tag.data { background: var(--ink); color: var(--paper); }
-.sidebar-piece--placeholder {
-  border: 1px dashed var(--rule-strong);
-  background: transparent;
-  border-radius: 2px;
-}
 .read-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; }
 
 /* ============================================================
@@ -591,14 +545,6 @@ nav ul li a:not(.nav-cta):hover::after { width: 100%; }
   border-top: 1px solid var(--rule);
 }
 .xpl-section:first-child { border-top: none; }
-.xpl-kicker {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.8rem;
-}
 .xpl-h {
   font-family: var(--display);
   font-weight: 800;
@@ -717,23 +663,6 @@ nav ul li a:not(.nav-cta):hover::after { width: 100%; }
 }
 
 /* ============================================================
-   NOTES — "coming soon" stub
-   ============================================================ */
-.notes-comingsoon {
-  max-width: 56ch;
-  margin: 3rem auto;
-  text-align: center;
-  border: 1px dashed var(--rule-strong);
-  border-radius: 3px;
-  padding: 3rem 2rem;
-  background: var(--card);
-}
-.notes-soon-lead { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); line-height: 1.4; }
-.notes-soon-sub  { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 1rem; }
-.notes-soon-sub a { color: var(--accent); cursor: pointer; }
-.notes-sub { font-family: var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-
-/* ============================================================
    FOOTER
    ============================================================ */
 .footer-logo { font-family: var(--display); font-weight: 900; }
@@ -793,62 +722,6 @@ nav a[data-nav].nav-here::after {
   color: var(--muted); align-self: center; margin-left: auto;
 }
 
-/* §1.5 — home CAR teaser: padded instrument-panel leaderboard.
-   The card had NO internal padding (content jammed to the border) and a
-   heavy dark header band that fought the editorial card + duplicated the
-   dark CTA. Rebuilt: padded card, light column header, aligned rows. */
-.car-hero { padding: 1.6rem 1.7rem; }
-.car-hero-label  { margin-bottom: 0.7rem; }
-.car-hero-desc   { font-size: 0.97rem; line-height: 1.5; margin-bottom: 1.25rem; }
-
-.car-hero-preview { border-top: none; margin-bottom: 1rem; }
-
-/* shared 3-col grid for header + rows so columns line up exactly */
-.car-lb-head,
-.car-hero-preview .car-leaderboard-row {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
-  gap: 0.85rem;
-  align-items: center;
-}
-.car-lb-head {
-  padding: 0 0 0.55rem;
-  border-bottom: 1px solid var(--rule-strong);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.car-lb-head span:last-child { text-align: right; }
-
-.car-hero-preview .car-leaderboard-row {
-  padding: 0.62rem 0;
-  border-bottom: 1px solid var(--hair);
-  position: relative;
-  transition: transform 0.16s var(--ease);
-}
-.car-hero-preview .car-leaderboard-row:last-child { border-bottom: none; }
-/* accent tab sits in the left gutter; row nudges right on hover */
-.car-hero-preview .car-leaderboard-row::before {
-  content: ""; position: absolute; left: -0.85rem; top: 0.45rem; bottom: 0.45rem; width: 2px;
-  background: var(--accent); transform: scaleY(0); transform-origin: center;
-  transition: transform 0.18s var(--ease);
-}
-.car-hero-preview .car-leaderboard-row:hover { transform: translateX(3px); }
-.car-hero-preview .car-leaderboard-row:hover::before { transform: scaleY(1); }
-.car-hero-preview .car-leaderboard-row:hover .car-lb-rank { color: var(--accent); }
-
-.car-hero-preview .car-lb-rank {
-  font-family: var(--mono); font-size: 12px; font-weight: 500;
-  color: var(--muted); text-align: center; transition: color 0.16s;
-}
-.car-hero-preview .car-lb-name  { font-size: 14px; }
-.car-hero-preview .car-lb-value { color: var(--pos); font-size: 13px; white-space: nowrap; }
-
-.car-hero-count { margin-bottom: 1.1rem; }
-.car-hero-note  { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 0.1rem; }
-
 /* Audit: color-encoded chart legend (Record / YoY / Player-vs-team) */
 .chart-legend {
   display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem;
@@ -859,41 +732,3 @@ nav a[data-nav].nav-here::after {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; color: var(--ink-2);
 }
 .chart-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-
-/* Audit: hero image — was small + heavily washed into the paper. Give it
-   presence (taller, crisper, framed) until the Vitality story replaces it. */
-.hero-image-block {
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  box-shadow: 0 24px 60px -40px rgba(35,44,110,0.6);
-  overflow: hidden;
-}
-.hero-team-img {
-  height: 440px;
-  filter: contrast(0.96) brightness(0.99) saturate(0.96);
-}
-.hero-image-block::after {
-  /* drop the side paper-fades that letterboxed it; keep a soft bottom blend only */
-  background: linear-gradient(to bottom, transparent 70%, rgba(236,228,214,0.85) 100%) !important;
-  opacity: 1 !important;
-}
-
-/* Vitality hero crest panel (replaces the BFX team photo) */
-.hero-crest-block {
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-  min-height: 360px;
-  background: radial-gradient(circle at 50% 42%, var(--card), var(--paper-2));
-}
-.hero-crest-block::after { display: none !important; }   /* kill the photo paper-fade */
-.hero-crest-img {
-  position: relative; z-index: 1;
-  height: 250px; width: auto;
-  filter: drop-shadow(0 14px 30px rgba(35,44,110,0.28));
-}
-.hero-crest-ghost {
-  position: absolute; z-index: 0;
-  width: 128%; height: auto; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.05; pointer-events: none;
-}

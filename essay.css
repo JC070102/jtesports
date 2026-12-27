@@ -161,20 +161,6 @@
   line-height: 1.45;
 }
 
-/* ── TEAM LOGO ── */
-.essay-logo-block {
-  display: flex;
-  justify-content: center;
-  margin: 0 0 2.5rem;
-}
-
-.essay-team-logo {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
 /* ── STAT BLOCK ── */
 .essay-stat-block {
   margin: 2rem 0;
