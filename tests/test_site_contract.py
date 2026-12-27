@@ -211,8 +211,18 @@ class SiteContractTests(unittest.TestCase):
 
     def test_deployment_excludes_test_and_source_directories(self):
         config = (ROOT / "_config.yml").read_text(encoding="utf-8")
-        for name in ("tests", "engine", "data", "deploy", "notes", "tools", "preview", "docs"):
+        for name in ("tests", "engine", "data/README.md", "deploy", "notes", "tools", "preview", "docs"):
             self.assertRegex(config, rf"(?m)^\s*-\s+{re.escape(name)}\s*$")
+
+    def test_files_the_home_page_loads_are_published(self):
+        config = (ROOT / "_config.yml").read_text(encoding="utf-8")
+        excluded = re.findall(r"(?m)^\s*-\s+(\S+)\s*$", config)
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        for path in sorted(set(re.findall(r"['\"](data/[\w./-]+\.csv)", home))):
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).is_file(), f"missing {path}")
+                hidden = [e for e in excluded if path == e or path.startswith(e + "/")]
+                self.assertEqual([], hidden, f"{path} is excluded from the build")
 
 
 if __name__ == "__main__":
