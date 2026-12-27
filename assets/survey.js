@@ -114,7 +114,7 @@ function findings(F){
 function size(){if(!map.clientWidth)return;const s=Math.round(map.clientWidth*Math.min(devicePixelRatio||1,2));
  if(s!==S){S=map.width=map.height=s;base=terrain(s);dark=fogged(s,base);draw()}}
 const get=f=>fetch('/assets/survey/'+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
-get('map.json').then(m=>{data=m;clock();refresh()}).catch(()=>{$('sv-wards').textContent='The map data did not load. Reload the page to try again.'});
+get('map.json?v=2').then(m=>{data=m;clock();refresh()}).catch(()=>{$('sv-wards').textContent='The map data did not load. Reload the page to try again.'});
 get('findings.json').then(findings).catch(()=>{});
 new ResizeObserver(size).observe(map);
 document.fonts.ready.then(()=>{S=0;size()});
