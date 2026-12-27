@@ -1,7 +1,7 @@
 exclude:
   - tests
   - engine
-  - data
+  - data/README.md
   - deploy
   - notes
   - tools
