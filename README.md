@@ -4,6 +4,7 @@ Source for [jtesports.com](https://jtesports.com), an independent analytics publ
 
 ## What is here
 
+- **[Death map](https://jtesports.com)**: where professional players died in 2026, placed by kill position and labeled by kind. The labeling rules have not been checked independently.
 - **[CAR Index](https://jtesports.com/index/)**: Contribution Above Replacement, a league-relative rating of individual players. [Method and limits](https://jtesports.com/what-is-car).
 - **[Charts](https://jtesports.com/charts/)**: record against skill estimate, and other positioning views.
 - **[Stories](https://jtesports.com/stories/)**: long-form analysis built on the index.
