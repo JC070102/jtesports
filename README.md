@@ -4,6 +4,8 @@ Source for [jtesports.com](https://jtesports.com), an independent analytics publ
 
 ## What is here
 
+- **[Death map](https://jtesports.com/)**: where professional players died in 1,054 games of 2026.
+- **[Players](https://jtesports.com/players/)** and **[Method](https://jtesports.com/method/)**: Mistake Rate, weighted mistakes per 30 minutes, with every check it passed or failed.
 - **[CAR Index](https://jtesports.com/index/)**: Contribution Above Replacement, a league-relative rating of individual players. [Method and limits](https://jtesports.com/what-is-car).
 - **[Charts](https://jtesports.com/charts/)**: record against skill estimate, and other positioning views.
 - **[Stories](https://jtesports.com/stories/)**: long-form analysis built on the index.

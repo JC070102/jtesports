@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="style.css?v=sp4">
 <link rel="stylesheet" href="sp1.css?v=sp4">
 <link rel="stylesheet" href="dissect.css?v=sp4">
-<link rel="stylesheet" href="assets/atlas.css?v=2">
+<link rel="stylesheet" href="assets/atlas.css?v=3">
 <style>
 .spot-cta { display:inline-block; font-family:var(--display); font-weight:700; font-size:.95rem;
   color:var(--paper); background:var(--ink); border:1.5px solid var(--ink); padding:.65rem 1.2rem;
@@ -58,20 +58,19 @@
 .dsx-band-note { font-family:var(--mono); font-size:.7rem; color:var(--muted); }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script defer src="/assets/survey.js?v=2"></script>
+<script defer src="/assets/survey.js?v=3"></script>
 <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
 
 <header class="mast">
   <a class="wordmark" href="/" onclick="showPage('home'); return false;">JT<span> Esports</span></a>
-  <a href="https://twitter.com/jt_esports" class="mast-x" target="_blank">Twitter / X ↗</a>
 </header>
 <nav>
   <ul>
     <li><a href="/" data-nav="home" onclick="showPage('home'); return false;">Deaths</a></li>
-    <li><a href="/#players" data-nav="players" onclick="showPage('home'); document.getElementById('players').scrollIntoView(); return false;">Players</a></li>
-    <li><a href="/#method" data-nav="method" onclick="showPage('home'); document.getElementById('method').scrollIntoView(); return false;">Method</a></li>
+    <li><a href="/players/">Players</a></li>
+    <li><a href="/method/">Method</a></li>
     <li><a href="/stories/" data-nav="archive" onclick="showPage('archive'); return false;">Stories</a></li>
     <li><a href="/about/" data-nav="about" onclick="showPage('about'); return false;">About</a></li>
     <li><a class="nav-car" href="/index/" data-nav="car" onclick="showPage('car'); return false;">CAR Index</a></li>
@@ -98,18 +97,6 @@
     </div>
   </section>
 
-  <section class="sv-wide" id="players">
-    <h2>Players</h2>
-    <p>Ten games or more. Select a column heading to sort. These figures describe these games and are not a skill ranking.</p>
-    <div class="sv-filters">
-      <select id="sv-league" aria-label="League"><option value="main">All five leagues</option><option>LCK</option><option>LEC</option><option>LCS</option><option>LCP</option><option>CBLOL</option></select>
-      <select id="sv-role" aria-label="Role"><option value="all">All roles</option><option value="top">Top</option><option value="jungle">Jungle</option><option value="mid">Mid</option><option value="bottom">Bot</option><option value="support">Support</option></select>
-      <input type="search" id="sv-q" placeholder="Player or team" aria-label="Find a player or team">
-    </div>
-    <div class="sv-scroll"><table><thead><tr id="sv-head"></tr></thead><tbody id="sv-rows"></tbody></table></div>
-    <button type="button" id="sv-more" hidden></button>
-  </section>
-
   <section class="sv-wide" id="findings">
     <h2>Across the leagues</h2>
     <div class="sv-figs">
@@ -119,10 +106,9 @@
     </div>
   </section>
 
-  <section class="sv-wide" id="method">
-    <h2>What the records hold</h2>
-    <p>Kill positions and times, sides and objectives. They do not hold player movement, vision or comms. Worlds is not included. Event records come from Tabesports; game state comes from Riot's live stats feed.</p>
-    <!--metric-->
+  <section class="sv-wide sv-next">
+    <a href="/players/"><h2>Players</h2><p>Mistake Rate by role and league, with the sum behind every number.</p></a>
+    <a href="/method/"><h2>Method</h2><p>How each death is labelled, and every check the numbers passed or failed.</p></a>
   </section>
   </div>
 

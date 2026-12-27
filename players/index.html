@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Players · JTE Sports</title>
+<meta name="description" content="Mistake Rate for professional League of Legends players in 2026: weighted mistakes per 30 minutes, with ranges and the sum behind each number.">
+<link rel="canonical" href="https://jtesports.com/players/">
+<link rel="icon" type="image/jpeg" href="/jte-logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Alegreya+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=sp4">
+<link rel="stylesheet" href="/sp1.css?v=sp4">
+<link rel="stylesheet" href="/dissect.css?v=sp4">
+<link rel="stylesheet" href="/assets/atlas.css?v=3">
+<script defer src="/assets/players.js?v=1"></script>
+</head>
+<body>
+<header class="mast"><a class="wordmark" href="/">JT<span> Esports</span></a></header>
+<nav><ul><li><a href="/">Deaths</a></li><li><a href="/players/" class="nav-here" aria-current="page">Players</a></li><li><a href="/method/">Method</a></li><li><a href="/stories/">Stories</a></li><li><a href="/about/">About</a></li><li><a href="/index/" class="nav-car">CAR Index</a></li><li><a href="/charts/" class="nav-car">Charts</a></li><li><a href="/what-is-car/" class="nav-car">What is CAR</a></li></ul></nav>
+<main class="sv">
+<section class="sv-wide sv-page">
+<h1>Players</h1>
+<p>Mistake Rate is weighted mistakes per 30 minutes, and <b>lower is better</b>. A solo mistake counts 1, an opening mistake 0.75, a shared loss 0.25 and an accepted cost 0. The weights are our judgment. <a href="/method/">How it is made and what it gets wrong</a>.</p>
+<p>It does not repeat better than counting deaths, and most neighbouring players cannot be told apart. Read the range, and compare players within a role.</p>
+<div class="sv-filters">
+<select id="sv-league" aria-label="League"><option value="main">All five leagues</option><option>LCK</option><option>LEC</option><option>LCS</option><option>LCP</option><option>CBLOL</option></select>
+<select id="sv-role" aria-label="Role"><option value="top">Top</option><option value="jungle">Jungle</option><option value="mid">Mid</option><option value="bottom">Bot</option><option value="support">Support</option></select>
+<input type="search" id="sv-q" placeholder="Player or team" aria-label="Find a player or team">
+</div>
+<p class="sv-lab">Ten games or more. Select a column heading to sort, or a player to see the sum behind their number. In each range, the dot is the rate, the bar is the 90% range and the dashed line is the role average.</p>
+<div class="sv-scroll"><table><thead><tr id="sv-head"></tr></thead><tbody id="sv-rows"><tr><td>Loading…</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><div class="footer-left"><a class="footer-logo" href="/">JT<span> Esports</span></a></div></footer>
+</body>
+</html>
