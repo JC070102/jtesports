@@ -110,30 +110,12 @@ function findings(F){
  const v=F.vsRandom.find(r=>r.enemy_takes==='any'||!r.enemy_takes).value[0];
  $('sv-follow').textContent=`A death is followed within 90 seconds by an enemy tower, dragon or Baron ${Math.round(v*100)} percentage points more often than a random moment from the same part of a game. That is an association, not proof the death caused it.`}
 
-/* ---------- player table ---------- */
-const COLS=[['p','Player'],['t','Team'],['l','League'],['r','Role'],['g','Games'],['d','Deaths per 30']];
-const view={league:'main',role:'all',q:'',key:'d',dir:1,all:false};let players={};
-function head(){const tr=$('sv-head');tr.textContent='';COLS.forEach(([k,t])=>{const th=el('th'),b=el('button',t);b.type='button';
- if(view.key===k)th.setAttribute('aria-sort',view.dir>0?'ascending':'descending');
- b.onclick=()=>{view.dir=view.key===k?-view.dir:(k==='g'?-1:1);view.key=k;table()};th.appendChild(b);tr.appendChild(th)})}
-function table(){head();const k=view.key,q=view.q;
- const rows=(players[view.league]||[]).filter(r=>(view.role==='all'||r.r===view.role)&&(r.p+' '+r.t).toLowerCase().includes(q))
-  .sort((a,b)=>(typeof a[k]==='number'?a[k]-b[k]:String(a[k]).localeCompare(String(b[k])))*view.dir||a.d-b.d);
- const body=$('sv-rows');body.textContent='';
- rows.slice(0,view.all?rows.length:20).forEach(r=>{const tr=el('tr');COLS.forEach(([c])=>tr.appendChild(el('td',c==='r'?roleName[r.r]:c==='d'?r.d.toFixed(2):r[c])));body.appendChild(tr)});
- const more=$('sv-more');more.hidden=rows.length<=20;more.textContent=view.all?'Show the first 20':`Show all ${rows.length}`}
-$('sv-league').onchange=e=>{view.league=e.target.value;table()};
-$('sv-role').onchange=e=>{view.role=e.target.value;table()};
-$('sv-q').oninput=e=>{view.q=e.target.value.trim().toLowerCase();table()};
-$('sv-more').onclick=()=>{view.all=!view.all;table()};
-
 /* ---------- boot ---------- */
 function size(){if(!map.clientWidth)return;const s=Math.round(map.clientWidth*Math.min(devicePixelRatio||1,2));
  if(s!==S){S=map.width=map.height=s;base=terrain(s);dark=fogged(s,base);draw()}}
 const get=f=>fetch('/assets/survey/'+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
 get('map.json').then(m=>{data=m;clock();refresh()}).catch(()=>{$('sv-wards').textContent='The map data did not load. Reload the page to try again.'});
 get('findings.json').then(findings).catch(()=>{});
-get('players.json').then(p=>{players=p;table()}).catch(()=>{});
 new ResizeObserver(size).observe(map);
 document.fonts.ready.then(()=>{S=0;size()});
 })();

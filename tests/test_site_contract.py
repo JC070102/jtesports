@@ -12,6 +12,8 @@ ROUTES = {
     "stories": "Stories",
     "what-is-car": "What CAR is and isn't",
     "about": "About JTE Sports",
+    "players": "Players",
+    "method": "Method",
 }
 ARTICLE_TYPE_NAMES = {"Article", "NewsArticle"}
 SITE_ORIGIN = "https://jtesports.com"
