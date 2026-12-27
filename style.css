@@ -10,14 +10,14 @@
 }
 
 :root {
-  --ink: #232c6e;
-  --paper: #f1f0ea;
-  --accent: #f43325;
-  --muted: #6b6f9e;
-  --border: rgba(35, 44, 110, 0.15);
-  --mono: 'DM Mono', monospace;
-  --serif: 'Newsreader', Georgia, serif;
-  --display: 'Bricolage Grotesque', sans-serif;
+  --ink: #17251f;
+  --paper: #dde1d0;
+  --accent: #a8341a;
+  --muted: #4a5a50;
+  --border: rgba(23,37,31, 0.15);
+  --mono: 'Alegreya Sans', monospace;
+  --serif: 'Alegreya', Georgia, serif;
+  --display: 'Alegreya', sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -1016,7 +1016,7 @@ footer a:hover { color: var(--ink); }
 .sc-modal {
   background: var(--paper);
   border: 1.5px solid var(--ink);
-  box-shadow: 10px 10px 0 rgba(35, 44, 110, 0.3);
+  box-shadow: 10px 10px 0 rgba(23,37,31, 0.3);
   padding: 1.1rem 1.1rem 1.2rem;
   max-width: min(620px, 100%);
   width: 100%;

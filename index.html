@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JTE Sports · The CAR Index · Underreported stories in pro League</title>
+<title>JT Esports · Where professional League players died in 2026</title>
 <link rel="icon" type="image/jpeg" href="/jte-logo.jpg">
-<meta name="description" content="JTE Sports — an interactive analytics publication for pro League of Legends, built around the CAR Index, underreported stories surfaced through empirical analysis.">
+<meta name="description" content="Where professional League of Legends players died in 2026: a death map of 1,054 games, four kinds of death, player rates, and the CAR Index.">
 <link rel="canonical" href="https://jtesports.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JTE Sports">
 <meta property="og:url" content="https://jtesports.com/">
-<meta property="og:title" content="JTE Sports · The CAR Index">
-<meta property="og:description" content="An interactive analytics publication for pro League of Legends, built around the CAR Index, underreported stories surfaced through empirical analysis.">
+<meta property="og:title" content="Where professional League players died in 2026">
+<meta property="og:description" content="Where professional League of Legends players died in 2026: a death map of 1,054 games, four kinds of death, player rates, and the CAR Index.">
 <meta property="og:image" content="https://jtesports.com/images/twitter-banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jt_esports">
@@ -43,123 +43,28 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=sp3">
-<link rel="stylesheet" href="sp1.css?v=sp3">
-<link rel="stylesheet" href="dissect.css?v=sp3">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Alegreya+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=sp4">
+<link rel="stylesheet" href="sp1.css?v=sp4">
+<link rel="stylesheet" href="dissect.css?v=sp4">
+<link rel="stylesheet" href="assets/atlas.css?v=1">
 <style>
-/* ── The Spotlight: landing hero for the current feature (SP3 riso system) ──
-   Desktop-first: the hero is sized to land inside one viewport under the
-   masthead + nav (~132px of chrome), so the fold falls on the teaser table
-   rather than through it. --spot-chrome is the only number to retune if the
-   masthead ever changes height. */
-.spot-hero { --spot-chrome:132px;
-  display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
-  grid-template-rows:1fr auto; gap:2.6rem; align-items:center; align-content:center;
-  min-height:clamp(500px, calc(100vh - var(--spot-chrome)), 720px);
-  padding:2.2rem 2.5rem 1.4rem; border-bottom:1.5px solid var(--ink); }
-@media (max-width:900px){ .spot-hero { grid-template-columns:1fr; min-height:0;
-  padding:2.2rem 1.4rem; } }
-.spot-hero-foot { grid-column:1 / -1; display:flex; justify-content:space-between;
-  align-items:baseline; gap:1rem; border-top:2px solid var(--ink); padding-top:.7rem;
-  font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--muted); }
-.spot-hero-foot-r { color:var(--accent); }
-.spot-kicker { font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--accent); margin-bottom:.9rem; }
-.spot-kicker b { color:var(--paper); background:var(--accent); padding:.14rem .45rem; font-weight:500; margin-right:.5rem; }
-.spot-hed { font-family:var(--display); font-weight:800; font-size:clamp(2.2rem,4.6vw,3.6rem);
-  line-height:1.02; color:var(--ink); letter-spacing:-0.01em; }
-.spot-hed em { font-style:italic; font-family:var(--serif); font-weight:600; color:var(--accent);
-  background-image:linear-gradient(100deg, rgba(244,51,37,.28), rgba(244,51,37,.28));
-  background-repeat:no-repeat; background-size:100% .22em; background-position:0 88%; }
-/* the title, set as a title: bigger, tighter, the accent word carrying the ink */
-.spot-hed--files { font-size:clamp(2.8rem,6.2vw,5.4rem); line-height:.92; letter-spacing:-.035em;
-  text-transform:none; }
-.spot-hed--files em { font-style:italic; letter-spacing:-.02em; background-size:100% .16em;
-  background-position:0 92%; }
-.spot-dek { font-family:var(--serif); font-size:1.05rem; line-height:1.55; color:var(--ink);
-  max-width:34rem; margin:1.3rem 0 1.6rem; }
-.spot-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
-@media (max-width:640px){ .spot-facts { grid-template-columns:1fr; } }
-
-/* ── The redacted preview table: the four seasons, names withheld ── */
-.ptease { position:relative; border:1.5px solid var(--ink); background:var(--paper);
-  box-shadow:8px 8px 0 rgba(35,44,110,.16); padding:1.15rem 1.3rem 1.2rem; overflow:hidden; }
-.ptease::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:.55;
-  background-image:radial-gradient(circle at 2px 2px, rgba(35,44,110,.20) 1.1px, transparent 1.2px);
-  background-size:13px 13px; }
-.ptease > * { position:relative; }
-.ptease-top { display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
-  padding-bottom:.7rem; margin-bottom:.35rem; border-bottom:2px solid var(--ink); }
-.ptease-tag { font-family:var(--mono); font-size:.62rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--accent); }
-.ptease-tag--muted { color:var(--muted); }
-.ptease-row { display:grid; grid-template-columns:minmax(0,1fr) 3.1rem 3.1rem 4.1rem 7rem;
-  gap:.5rem; align-items:center; padding:.78rem 0; border-bottom:1px solid rgba(35,44,110,.18);
-  font-family:var(--mono); font-size:.78rem; }
-/* the two figures are the comparison, so they get air between them */
-.ptease-row > :last-child { padding-left:1.3rem; }
-.ptease-row--head { border-bottom:1px solid var(--ink); padding:.5rem 0 .42rem;
-  font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-.ptease-row:last-of-type { border-bottom:none; }
-.ptease-r { text-align:right; }
-.ptease-redact { font-family:var(--display); font-weight:800; font-size:1.18rem; line-height:1;
-  color:var(--ink); opacity:.5; filter:blur(3.4px); letter-spacing:-.06em;
-  user-select:none; white-space:nowrap; overflow:hidden; }
-.ptease-pos { font-size:.62rem; letter-spacing:.1em; color:var(--ink); }
-.ptease-lg { font-size:.62rem; letter-spacing:.1em; color:var(--muted); }
-/* his own rating reads positive; the roster beside it reads red wherever it
-   falls short of him, which on these four is every time */
-.ptease-v { font-weight:500; font-size:.92rem; color:#2a7a3a; }
-.ptease-t { font-weight:500; font-size:.92rem; color:var(--accent); }
-.ptease-t--over { color:#2a7a3a; }
-.ptease-foot { font-family:var(--serif); font-size:.82rem; line-height:1.45; color:var(--muted);
-  margin:.75rem 0 0; padding-top:.7rem; border-top:2px solid var(--ink); }
-/* on a phone the fixed columns would eat the whole row and squeeze the names to
-   nothing, so the league drops out and the rest tightens */
-@media (max-width:640px){
-  .ptease { padding:.9rem 1rem 1rem; }
-  .ptease-row { grid-template-columns:minmax(0,1fr) 2.6rem 3.4rem 4.4rem; gap:.4rem;
-    font-size:.7rem; padding:.62rem 0; }
-  .ptease-row > :nth-child(3) { display:none; }
-  .ptease-row > :last-child { padding-left:.7rem; }
-  .ptease-redact { font-size:1rem; }
-  .ptease-tag--muted { display:none; }
-}
-
-/* ── Below the fold: the claim the hero used to carry ── */
-.spot-below { padding:2.4rem 2.5rem 2.2rem; border-bottom:1.5px solid var(--ink); }
-@media (max-width:900px){ .spot-below { padding:1.8rem 1.4rem; } }
-.spot-below-hed { font-family:var(--display); font-weight:800; letter-spacing:-.015em;
-  font-size:clamp(1.6rem,3vw,2.5rem); line-height:1.05; color:var(--ink); margin:0 0 1.3rem; }
-.spot-below-hed em { font-style:italic; font-family:var(--serif); font-weight:600; color:var(--accent);
-  background-image:linear-gradient(100deg, rgba(244,51,37,.28), rgba(244,51,37,.28));
-  background-repeat:no-repeat; background-size:100% .22em; background-position:0 88%; }
-.spot-fact { border:1.5px solid var(--ink); background:var(--paper); padding:.7rem .8rem;
-  box-shadow:4px 4px 0 rgba(35,44,110,.14); }
-.spot-fact-k { display:block; font-family:var(--mono); font-size:.6rem; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--muted); margin-bottom:.3rem; }
-.spot-fact-v { display:block; font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--ink); }
-.spot-fact-s { display:block; font-family:var(--mono); font-size:.66rem; line-height:1.45; color:var(--muted); margin-top:.25rem; }
 .spot-cta { display:inline-block; font-family:var(--display); font-weight:700; font-size:.95rem;
   color:var(--paper); background:var(--ink); border:1.5px solid var(--ink); padding:.65rem 1.2rem;
   text-decoration:none; box-shadow:4px 4px 0 var(--accent); transition:transform .12s, box-shadow .12s; }
 .spot-cta:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--accent); }
-.spot-art { border:1.5px solid var(--ink); box-shadow:8px 8px 0 rgba(35,44,110,.16); display:block; width:100%; height:auto; }
-.spot-art-cap { font-family:var(--mono); font-size:.62rem; color:var(--muted); margin-top:.5rem; }
 .dsx-band { display:flex; align-items:baseline; gap:1rem; padding:2.4rem 2.5rem .4rem; }
 .dsx-band-label { font-family:var(--display); font-weight:800; font-size:1.35rem; color:var(--ink); }
 .dsx-band-note { font-family:var(--mono); font-size:.7rem; color:var(--muted); }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script defer src="/assets/survey.js?v=1"></script>
 <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
 
 <header class="mast">
-  <a class="wordmark" href="/" onclick="showPage('home'); return false;">JT<span>E</span></a>
-  <span class="mast-tag">Every number here has an opinion.</span>
+  <a class="wordmark" href="/" onclick="showPage('home'); return false;">JT<span> Esports</span></a>
   <a href="https://twitter.com/jt_esports" class="mast-x" target="_blank">Twitter / X ↗</a>
 </header>
 <nav>
@@ -177,76 +82,63 @@
 <!-- HOME PAGE — THE SPOTLIGHT (current feature) + THE DISSECTION (MSI 2026) -->
 <div class="page active" id="page-home">
 
-  <section class="spot-hero">
-    <div class="spot-hero-main">
-      <p class="spot-kicker"><b>NEW</b>The Spotlight · player features</p>
-      <h1 class="spot-hed spot-hed--files">The <em>Purgatory</em><br>Files</h1>
-      <p class="spot-dek">The most underrated players across the globe, each rating far above the
-      roster around him, read through the CAR Index and a season of watching every league. Awards
-      follow records, the data shows where they are missing.</p>
-      <a class="spot-cta" href="/writing/purgatory-files.html">Read The Purgatory Files →</a>
-    </div>
-    <figure class="spot-hero-art">
-      <div class="ptease" role="img" aria-label="Preview table of the four players in the piece, names withheld. Each is listed with his own CAR beside the average CAR of his four teammates: a top laner in the LCK at +42.2 against +4.8, an ADC in the LEC at +19.9 against +8.5, a mid in the LCS at +18.9 against +12.4, and an ADC in the LCS at +9.8 against −5.3.">
-        <div class="ptease-top">
-          <span class="ptease-tag">Four players · 2026</span>
-          <span class="ptease-tag ptease-tag--muted">CAR Index · league-relative</span>
-        </div>
-        <div class="ptease-row ptease-row--head">
-          <span>Player</span><span>Role</span><span>League</span>
-          <span class="ptease-r">CAR</span><span class="ptease-r">Their roster</span>
-        </div>
-        <div class="ptease-row">
-          <span class="ptease-redact" aria-hidden="true">█████</span>
-          <span class="ptease-pos">TOP</span><span class="ptease-lg">LCK</span>
-          <span class="ptease-r ptease-v">+42.2</span><span class="ptease-r ptease-t">+4.8</span>
-        </div>
-        <div class="ptease-row">
-          <span class="ptease-redact" aria-hidden="true">████</span>
-          <span class="ptease-pos">ADC</span><span class="ptease-lg">LEC</span>
-          <span class="ptease-r ptease-v">+19.9</span><span class="ptease-r ptease-t">+8.5</span>
-        </div>
-        <div class="ptease-row">
-          <span class="ptease-redact" aria-hidden="true">████████</span>
-          <span class="ptease-pos">MID</span><span class="ptease-lg">LCS</span>
-          <span class="ptease-r ptease-v">+18.9</span><span class="ptease-r ptease-t">+12.4</span>
-        </div>
-        <div class="ptease-row">
-          <span class="ptease-redact" aria-hidden="true">████</span>
-          <span class="ptease-pos">ADC</span><span class="ptease-lg">LCS</span>
-          <span class="ptease-r ptease-v">+9.8</span><span class="ptease-r ptease-t">−5.3</span>
-        </div>
-        <p class="ptease-foot">Each one's CAR against the average of the four teammates around him.
-        Not one of these rosters rates as high as the man on it.</p>
+  <div class="sv" id="survey">
+  <div class="sv-grid">
+    <div class="sv-plate">
+      <div class="sv-frame"><canvas id="sv-map" role="img" aria-label="Terrain map of Summoner's Rift with contour lines where deaths gather"></canvas></div>
+      <div class="sv-ctl">
+        <output id="sv-time" for="sv-t">8:00</output>
+        <input id="sv-t" type="range" min="2.5" max="37.5" step="0.25" value="8" aria-label="Game clock in minutes">
+        <div class="sv-pick" data-pick="label" role="group" aria-label="Kind of death"></div>
+        <div class="sv-pick" data-pick="role" role="group" aria-label="Role"></div>
+        <div id="sv-read" class="sv-lab">Point at the map to read an area.</div>
       </div>
-      <figcaption class="spot-art-cap">Full-year 2026 figures, starters at 25 games or more. Names in the piece.</figcaption>
-    </figure>
-    <div class="spot-hero-foot">
-      <span>The Spotlight · player features</span>
-      <span class="spot-hero-foot-r">The case files, and the index behind them ↓</span>
     </div>
-  </section>
+    <div class="sv-col">
+      <section data-t="8">
+        <h1>Where professional players died in 2026</h1>
+        <p>1,054 professional games, 14 January to 22 August. 30,456 deaths, placed where the kill happened. The rings close in where they gather.</p>
+        <p>Scroll, or drag the clock, to move through a game.</p>
+        <div class="sv-lab">Worlds is not included</div>
+      </section>
+      <section data-t="9"><h2>Before 14:00</h2><p>A player dies 1.50 times per 30 minutes in this part of the game. About half of these are solo mistakes, with no other death nearby.</p></section>
+      <section data-t="19"><h2>14:00 to 25:00</h2><p>The rate doubles to 3.01. Accepted costs, deaths traded back or paid for an objective, become a visible share.</p></section>
+      <section data-t="31"><h2>After 25:00</h2><p>The rate reaches 4.37. The first death of a fight is three times as frequent as it was before 14:00.</p></section>
+    </div>
+  </div>
 
-  <section class="spot-below">
-    <h2 class="spot-below-hed">Four players better than their <em>results.</em></h2>
-    <div class="spot-facts">
-      <div class="spot-fact">
-        <span class="spot-fact-k">The receipts, 2023</span>
-        <span class="spot-fact-v">0.0 CAR</span>
-        <span class="spot-fact-s">a 1st Team All-Pro season that rated replacement level to the decimal. The voters counted the team</span>
-      </div>
-      <div class="spot-fact">
-        <span class="spot-fact-k">The headline case</span>
-        <span class="spot-fact-v">An LCK top laner</span>
-        <span class="spot-fact-s">second at his role with the league's best tower pressure score, from its last-place team</span>
-      </div>
-      <div class="spot-fact">
-        <span class="spot-fact-k">First, quietly</span>
-        <span class="spot-fact-v">An LCS mid</span>
-        <span class="spot-fact-s">top of his role's table on the cohort's best damage efficiency</span>
-      </div>
+  <div class="sv-wide" id="sorting">
+    <h2>Four kinds of death</h2>
+    <p>Each death gets one label, from time, place, side and objectives. Who won and what it cost do not decide it.</p>
+    <div class="sv-kinds">
+      <div><canvas data-k="solo" role="img" aria-label="One death with no other near it"></canvas><h3>Solo mistake</h3><p>No other death nearby, or a player pushing further after their side had already lost someone.</p><p class="sv-lab" data-n="solo"></p></div>
+      <div><canvas data-k="opening" role="img" aria-label="The first death of a fight"></canvas><h3>Opening mistake</h3><p>The first death on a side in a fight. This is the less certain of the two mistake labels.</p><p class="sv-lab" data-n="opening"></p></div>
+      <div><canvas data-k="shared" role="img" aria-label="Later deaths in a lost fight"></canvas><h3>Shared loss</h3><p>The other deaths in a lost fight. They are not charged to one player.</p><p class="sv-lab" data-n="shared"></p></div>
+      <div><canvas data-k="accepted" role="img" aria-label="A death beside an objective"></canvas><h3>Accepted cost</h3><p>A death traded back, or one while leaving a Baron or dragon the team had just taken.</p><p class="sv-lab" data-n="accepted"></p></div>
     </div>
-  </section>
+    <p class="sv-lab">These rules were written from a set of video rulings and have not been checked independently. The records hold kill positions, not player movement, vision or comms, so “solo” means no other death nearby, not that no teammate was close.</p>
+  </div>
+
+  <div class="sv-wide" id="findings">
+    <h2>Across the leagues</h2>
+    <div class="sv-figs">
+      <div><h3>Solo and opening, by role</h3><p>Top laners make solo mistakes 1.44 times as often as the other roles; bot laners 0.74 times. Junglers make opening mistakes 1.35 times as often.</p></div>
+      <div><h3>Deaths per 30 minutes, by role</h3><div id="sv-roles"></div></div>
+      <div><h3>After 25:00 compared with before 14:00</h3><div id="sv-late"></div><p class="sv-lab">How many times more frequent each kind becomes.</p></div>
+      <div><h3>What follows a death</h3><p id="sv-follow"></p></div>
+    </div>
+  </div>
+
+  <div class="sv-wide" id="players">
+    <h2>Players</h2>
+    <p>LCK, LEC, LCS, LCP and CBLOL, ten games or more. The list starts from plain deaths per 30 minutes, which repeats better between two random halves of the games than any label here. The strip shows each player's rate, its likely range and the average for their role. These figures describe these games. They are not a skill ranking.</p>
+    <input type="search" id="sv-q" placeholder="Find a player or team" aria-label="Find a player or team">
+    <div class="sv-pick" data-pick="prole" role="group" aria-label="Role"></div>
+    <div class="sv-pick" data-pick="plabel" role="group" aria-label="Kind of death shown"></div>
+    <div class="sv-scroll"><table><thead><tr><th>Player</th><th>Role</th><th>Games</th><th>Deaths per 30</th><th id="sv-lh">Solo per 30</th><th>Range, with role average</th></tr></thead><tbody id="sv-rows"></tbody></table></div>
+    <p class="sv-lab">Event records come from Tabesports; game state comes from Riot's live stats feed.</p>
+  </div>
+  </div>
 
   <div class="section-header">
     <span class="section-label">Latest writing</span>
@@ -347,7 +239,7 @@
       <h2 class="about-hed">Underreported stories,<br><em>surfaced by the data.</em></h2>
       <div class="about-body">
         <p>JTE is an independent analytics publication for professional League of Legends, built around the CAR Index, a composite, replacement-relative score of player value. The numbers find what conventional coverage misses; the writing explains why it happened.</p>
-        <p>Every gap between the record and a player's established level is a built-in narrative: expectation versus reality. Arguments are built to hold up, not to be agreeable. 0% AI-written content.</p>
+        <p>Every gap between the record and a player's established level is a built-in narrative: expectation versus reality. Arguments are built to hold up, not to be agreeable.</p>
       </div>
     </div>
     <div class="about-right">
@@ -760,7 +652,7 @@
 
 <footer>
   <div class="footer-left">
-    <span class="footer-logo">JT<span>E</span></span>
+    <span class="footer-logo">JT<span> Esports</span></span>
     <span class="footer-note">JTE Sports · jtesports.com · The CAR Index · empirical pro-League analysis</span>
   </div>
   <ul>
@@ -1282,8 +1174,8 @@
      ══════════════════════════════════════════════ */
 
   const SC = { W: 1080, H: 1080, PAD: 60, SCALE: 2 };
-  const SC_INK = '#141a3f', SC_BONE = '#f1f0ea', SC_DIM = '#98a0ca',
-        SC_HAIR = 'rgba(241,240,234,0.16)', SC_ACCENT = '#f43325',
+  const SC_INK = '#141a3f', SC_BONE = '#dde1d0', SC_DIM = '#98a0ca',
+        SC_HAIR = 'rgba(241,240,234,0.16)', SC_ACCENT = '#a8341a',
         SC_TRACK = 'rgba(241,240,234,0.10)', SC_GREY = '#aeaa9b';
   const SC_REPL_AT = 0.25;
   const SC_RAMP = [
@@ -1366,8 +1258,8 @@
     ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = color; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); ctx.restore();
   }
-  const BG = w => `${w}px "Bricolage Grotesque", system-ui, sans-serif`;
-  const MO = s => `${s}px "DM Mono", ui-monospace, monospace`;
+  const BG = w => `${w}px "Alegreya", system-ui, sans-serif`;
+  const MO = s => `${s}px "Alegreya Sans", ui-monospace, monospace`;
 
   function drawShareCard(canvas, d) {
     const { W, H, PAD, SCALE } = SC;
@@ -1487,8 +1379,8 @@
   let scFontsReady = null;
   function scLoadFonts() {
     if (scFontsReady) return scFontsReady;
-    const jobs = SC_FONT_SPECS.map(s => document.fonts.load(`${s} "Bricolage Grotesque"`))
-      .concat([13, 14, 17, 22].map(s => document.fonts.load(`400 ${s}px "DM Mono"`)));
+    const jobs = SC_FONT_SPECS.map(s => document.fonts.load(`${s} "Alegreya"`))
+      .concat([13, 14, 17, 22].map(s => document.fonts.load(`400 ${s}px "Alegreya Sans"`)));
     scFontsReady = Promise.all(jobs).catch(() => {});
     return scFontsReady;
   }
@@ -2032,8 +1924,8 @@
   }
 
   function chartLeagueColor(lg) {
-    const m = { 'LCK': '#f43325', 'LEC': '#2563a8', 'LCS': '#0c7c53', 'LCP': '#c26d1d', 'LCK CL': '#7a4ba0', 'CBLOL': '#1f8a8a' };
-    return m[lg] || '#6b6f9e';
+    const m = { 'LCK': '#a8341a', 'LEC': '#2563a8', 'LCS': '#0c7c53', 'LCP': '#c26d1d', 'LCK CL': '#7a4ba0', 'CBLOL': '#1f8a8a' };
+    return m[lg] || '#4a5a50';
   }
 
   function renderActiveChart() {
@@ -2062,10 +1954,10 @@
     const p = String(pos || '').toLowerCase();
     if (p.startsWith('top')) return '#2563a8';
     if (p.startsWith('jun') || p === 'jgl') return '#0c7c53';
-    if (p.startsWith('mid')) return '#232c6e';
-    if (p.startsWith('adc') || p.startsWith('bot')) return '#f43325';
+    if (p.startsWith('mid')) return '#17251f';
+    if (p.startsWith('adc') || p.startsWith('bot')) return '#a8341a';
     if (p.startsWith('sup')) return '#7a5aa8';   // Support gets its own (was lumped into grey)
-    return '#6b6f9e';
+    return '#4a5a50';
   }
 
   /* Lightweight HTML legend under the chart caption (color-encoded charts). */
@@ -2114,24 +2006,24 @@
       x, y, text, customdata: rows.map(r => playerKey(r)),
       mode: 'markers', type: 'scatter',
       hovertemplate: '%{text}<extra></extra>',
-      marker: { size: 9, color: colors, opacity: 0.78, line: { width: 0.5, color: 'rgba(35,44,110,0.35)' } }
+      marker: { size: 9, color: colors, opacity: 0.78, line: { width: 0.5, color: 'rgba(23,37,31,0.35)' } }
     };
     const diag = {
       x: [lo - pad, hi + pad], y: [lo - pad, hi + pad], mode: 'lines', type: 'scatter',
-      hoverinfo: 'skip', line: { color: 'rgba(35,44,110,0.5)', width: 1, dash: 'dash' }, showlegend: false
+      hoverinfo: 'skip', line: { color: 'rgba(23,37,31,0.5)', width: 1, dash: 'dash' }, showlegend: false
     };
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       margin: { l: 64, r: 24, t: 12, b: 52 },
-      font: { family: 'DM Mono, monospace', size: 11, color: '#3a4390' },
-      xaxis: { title: { text: 'pCAR  ·  established level', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
-      yaxis: { title: { text: 'raw CAR  ·  the actual record', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
+      font: { family: 'Alegreya Sans, monospace', size: 11, color: '#33473c' },
+      xaxis: { title: { text: 'pCAR  ·  established level', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
+      yaxis: { title: { text: 'raw CAR  ·  the actual record', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
       showlegend: false,
       annotations: [
-        { x: lo + pad, y: hi - pad, xanchor: 'left',  yanchor: 'top',    text: 'overperformed ↑', showarrow: false, font: { family: 'DM Mono, monospace', size: 10, color: 'rgba(12,124,83,0.85)' } },
-        { x: hi - pad, y: lo + pad, xanchor: 'right', yanchor: 'bottom', text: 'underperformed ↓', showarrow: false, font: { family: 'DM Mono, monospace', size: 10, color: 'rgba(244,51,37,0.8)' } }
+        { x: lo + pad, y: hi - pad, xanchor: 'left',  yanchor: 'top',    text: 'overperformed ↑', showarrow: false, font: { family: 'Alegreya Sans, monospace', size: 10, color: 'rgba(12,124,83,0.85)' } },
+        { x: hi - pad, y: lo + pad, xanchor: 'right', yanchor: 'bottom', text: 'underperformed ↓', showarrow: false, font: { family: 'Alegreya Sans, monospace', size: 10, color: 'rgba(168,52,26,0.8)' } }
       ],
-      hoverlabel: { bgcolor: '#232c6e', bordercolor: '#232c6e', font: { family: 'DM Mono, monospace', color: '#f9f8f3', size: 11 } }
+      hoverlabel: { bgcolor: '#17251f', bordercolor: '#17251f', font: { family: 'Alegreya Sans, monospace', color: '#ebede0', size: 11 } }
     };
     Plotly.react(el, [diag, scatter], layout, { displayModeBar: false, responsive: true });
     setChartLegend(roleLegend(rows));
@@ -2167,16 +2059,16 @@
     const scatter = {
       x, y, text, mode: 'markers', type: 'scatter',
       hovertemplate: '%{text}<extra></extra>',
-      marker: { size: 11, color: colors, opacity: 0.8, line: { width: 0.5, color: 'rgba(35,44,110,0.35)' } }
+      marker: { size: 11, color: colors, opacity: 0.8, line: { width: 0.5, color: 'rgba(23,37,31,0.35)' } }
     };
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       margin: { l: 60, r: 24, t: 12, b: 52 },
-      font: { family: 'DM Mono, monospace', size: 11, color: '#3a4390' },
-      xaxis: { title: { text: 'projected team CAR, talent on paper', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
-      yaxis: { title: { text: 'actual win rate (%)', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)', range: [0, 100] },
+      font: { family: 'Alegreya Sans, monospace', size: 11, color: '#33473c' },
+      xaxis: { title: { text: 'projected team CAR, talent on paper', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
+      yaxis: { title: { text: 'actual win rate (%)', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)', range: [0, 100] },
       showlegend: false,
-      hoverlabel: { bgcolor: '#232c6e', bordercolor: '#232c6e', font: { family: 'DM Mono, monospace', color: '#f9f8f3', size: 11 } }
+      hoverlabel: { bgcolor: '#17251f', bordercolor: '#17251f', font: { family: 'Alegreya Sans, monospace', color: '#ebede0', size: 11 } }
     };
     Plotly.react(el, [scatter], layout, { displayModeBar: false, responsive: true });
     setChartLegend([]);   // single league → one color, no legend
@@ -2220,7 +2112,7 @@
              `CAR ${fmtSigned(p.prev.WAR, 1)} → ${fmtSigned(p.curr.WAR, 1)}<br>` +
              `${d >= 0 ? 'rose' : 'fell'} ${fmtSigned(d, 1)} year-on-year`;
     });
-    const colors = pairs.map(p => (Number(p.curr.WAR) - Number(p.prev.WAR)) >= 0 ? '#0c7c53' : '#f43325');
+    const colors = pairs.map(p => (Number(p.curr.WAR) - Number(p.prev.WAR)) >= 0 ? '#0c7c53' : '#a8341a');
     const lo = Math.min.apply(null, x.concat(y));
     const hi = Math.max.apply(null, x.concat(y));
     const pad = (hi - lo) * 0.05 || 1;
@@ -2228,23 +2120,23 @@
       x, y, text, customdata: pairs.map(p => p.curr.Player),
       mode: 'markers', type: 'scatter',
       hovertemplate: '%{text}<extra></extra>',
-      marker: { size: 9, color: colors, opacity: 0.72, line: { width: 0.5, color: 'rgba(35,44,110,0.3)' } }
+      marker: { size: 9, color: colors, opacity: 0.72, line: { width: 0.5, color: 'rgba(23,37,31,0.3)' } }
     };
     const diag = {
       x: [lo - pad, hi + pad], y: [lo - pad, hi + pad], mode: 'lines', type: 'scatter',
-      hoverinfo: 'skip', line: { color: 'rgba(35,44,110,0.5)', width: 1, dash: 'dash' }, showlegend: false
+      hoverinfo: 'skip', line: { color: 'rgba(23,37,31,0.5)', width: 1, dash: 'dash' }, showlegend: false
     };
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       margin: { l: 64, r: 24, t: 12, b: 52 },
-      font: { family: 'DM Mono, monospace', size: 11, color: '#3a4390' },
-      xaxis: { title: { text: 'CAR, previous year', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
-      yaxis: { title: { text: 'CAR, this year', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
+      font: { family: 'Alegreya Sans, monospace', size: 11, color: '#33473c' },
+      xaxis: { title: { text: 'CAR, previous year', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
+      yaxis: { title: { text: 'CAR, this year', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
       showlegend: false,
-      hoverlabel: { bgcolor: '#232c6e', bordercolor: '#232c6e', font: { family: 'DM Mono, monospace', color: '#f9f8f3', size: 11 } }
+      hoverlabel: { bgcolor: '#17251f', bordercolor: '#17251f', font: { family: 'Alegreya Sans, monospace', color: '#ebede0', size: 11 } }
     };
     Plotly.react(el, [diag, scatter], layout, { displayModeBar: false, responsive: true });
-    setChartLegend([{ label: 'Rose year-on-year', color: '#0c7c53' }, { label: 'Fell year-on-year', color: '#f43325' }]);
+    setChartLegend([{ label: 'Rose year-on-year', color: '#0c7c53' }, { label: 'Fell year-on-year', color: '#a8341a' }]);
     el.removeAllListeners && el.removeAllListeners('plotly_click');
     el.on('plotly_click', ev => {
       const pt = ev.points && ev.points.find(p => p.data.customdata);
@@ -2299,24 +2191,24 @@
       x, y, text, customdata: rows.map(r => playerKey(r)),
       mode: 'markers', type: 'scatter',
       hovertemplate: '%{text}<extra></extra>',
-      marker: { size: 9, color: colors, opacity: 0.78, line: { width: 0.5, color: 'rgba(35,44,110,0.35)' } }
+      marker: { size: 9, color: colors, opacity: 0.78, line: { width: 0.5, color: 'rgba(23,37,31,0.35)' } }
     };
     const diag = {
       x: [lo - pad, hi + pad], y: [lo - pad, hi + pad], mode: 'lines', type: 'scatter',
-      hoverinfo: 'skip', line: { color: 'rgba(35,44,110,0.5)', width: 1, dash: 'dash' }, showlegend: false
+      hoverinfo: 'skip', line: { color: 'rgba(23,37,31,0.5)', width: 1, dash: 'dash' }, showlegend: false
     };
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       margin: { l: 64, r: 24, t: 12, b: 52 },
-      font: { family: 'DM Mono, monospace', size: 11, color: '#3a4390' },
-      xaxis: { title: { text: 'team average CAR, the roster level', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
-      yaxis: { title: { text: 'player CAR, the individual', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
+      font: { family: 'Alegreya Sans, monospace', size: 11, color: '#33473c' },
+      xaxis: { title: { text: 'team average CAR, the roster level', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
+      yaxis: { title: { text: 'player CAR, the individual', font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
       showlegend: false,
       annotations: [
-        { x: lo + pad, y: hi - pad, xanchor: 'left',  yanchor: 'top',    text: 'carrying the team ↑', showarrow: false, font: { family: 'DM Mono, monospace', size: 10, color: 'rgba(12,124,83,0.85)' } },
-        { x: hi - pad, y: lo + pad, xanchor: 'right', yanchor: 'bottom', text: 'carried by the team ↓', showarrow: false, font: { family: 'DM Mono, monospace', size: 10, color: 'rgba(244,51,37,0.8)' } }
+        { x: lo + pad, y: hi - pad, xanchor: 'left',  yanchor: 'top',    text: 'carrying the team ↑', showarrow: false, font: { family: 'Alegreya Sans, monospace', size: 10, color: 'rgba(12,124,83,0.85)' } },
+        { x: hi - pad, y: lo + pad, xanchor: 'right', yanchor: 'bottom', text: 'carried by the team ↓', showarrow: false, font: { family: 'Alegreya Sans, monospace', size: 10, color: 'rgba(168,52,26,0.8)' } }
       ],
-      hoverlabel: { bgcolor: '#232c6e', bordercolor: '#232c6e', font: { family: 'DM Mono, monospace', color: '#f9f8f3', size: 11 } }
+      hoverlabel: { bgcolor: '#17251f', bordercolor: '#17251f', font: { family: 'Alegreya Sans, monospace', color: '#ebede0', size: 11 } }
     };
     Plotly.react(el, [diag, scatter], layout, { displayModeBar: false, responsive: true });
     setChartLegend(roleLegend(rows));
@@ -2391,20 +2283,20 @@
       x, y, text, customdata: rows.map(r => playerKey(r)),
       mode: 'markers', type: 'scatter',
       hovertemplate: '%{text}<extra></extra>',
-      marker: { size: 10, color: color, opacity: 0.78, line: { width: 0.5, color: 'rgba(35,44,110,0.35)' } }
+      marker: { size: 10, color: color, opacity: 0.78, line: { width: 0.5, color: 'rgba(23,37,31,0.35)' } }
     };
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       margin: { l: 64, r: 24, t: 12, b: 52 },
-      font: { family: 'DM Mono, monospace', size: 11, color: '#3a4390' },
-      xaxis: { title: { text: `${xLabel}  ·  vs cohort`, font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
-      yaxis: { title: { text: `${yLabel}  ·  vs cohort`, font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(35,44,110,0.08)' },
+      font: { family: 'Alegreya Sans, monospace', size: 11, color: '#33473c' },
+      xaxis: { title: { text: `${xLabel}  ·  vs cohort`, font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
+      yaxis: { title: { text: `${yLabel}  ·  vs cohort`, font: { size: 12 } }, zeroline: false, gridcolor: 'rgba(23,37,31,0.08)' },
       showlegend: false,
       shapes: [
-        { type: 'line', xref: 'x', yref: 'paper', x0: 0, x1: 0, y0: 0, y1: 1, line: { color: 'rgba(35,44,110,0.32)', width: 1, dash: 'dot' } },
-        { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 0, y1: 0, line: { color: 'rgba(35,44,110,0.32)', width: 1, dash: 'dot' } }
+        { type: 'line', xref: 'x', yref: 'paper', x0: 0, x1: 0, y0: 0, y1: 1, line: { color: 'rgba(23,37,31,0.32)', width: 1, dash: 'dot' } },
+        { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 0, y1: 0, line: { color: 'rgba(23,37,31,0.32)', width: 1, dash: 'dot' } }
       ],
-      hoverlabel: { bgcolor: '#232c6e', bordercolor: '#232c6e', font: { family: 'DM Mono, monospace', color: '#f9f8f3', size: 11 } }
+      hoverlabel: { bgcolor: '#17251f', bordercolor: '#17251f', font: { family: 'Alegreya Sans, monospace', color: '#ebede0', size: 11 } }
     };
     Plotly.react(el, [scatter], layout, { displayModeBar: false, responsive: true });
     setChartLegend([]);   // single role, single color
@@ -2516,7 +2408,7 @@
     const trace = {
       type: 'scatterpolar', mode: 'lines+markers',
       r: rShift.concat(rShift[0]), theta: d.labels.concat(d.labels[0]),
-      fill: 'toself', fillcolor: 'rgba(244,51,37,0.18)',
+      fill: 'toself', fillcolor: 'rgba(168,52,26,0.18)',
       line: { color: 'rgba(201,32,15,0.95)', width: 2 }, marker: { size: 5 },
       customdata: d.vals.concat(d.vals[0]).map(v => clamp(v)),
       hovertemplate: '%{theta}: %{customdata:+.2f}z<extra></extra>'

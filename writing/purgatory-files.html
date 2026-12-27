@@ -40,14 +40,14 @@
 <link rel="stylesheet" href="../sp1.css?v=sp3">
 <link rel="stylesheet" href="../article.css?v=sp3">
 <link rel="stylesheet" href="../dissect.css?v=sp3">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Alegreya+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ── The Purgatory Files: scoped riso-ledger graphics ── */
 .theme-purgatory { --art-accent: var(--accent); --art-accent-deep: #c9241a; }
 .pf-art { display:block; width:100%; height:auto; border:1.5px solid var(--ink);
-  box-shadow:6px 6px 0 rgba(35,44,110,.18); margin-bottom:1.6rem; background:var(--paper); }
+  box-shadow:6px 6px 0 rgba(23,37,31,.18); margin-bottom:1.6rem; background:var(--paper); }
 .pf-fig { border:1.5px solid var(--ink); background:var(--paper);
-  box-shadow:6px 6px 0 rgba(35,44,110,.14); padding:1.1rem 1.2rem 1rem; }
+  box-shadow:6px 6px 0 rgba(23,37,31,.14); padding:1.1rem 1.2rem 1rem; }
 .pf-fig + .pf-fig { margin-top:.9rem; }
 .pf-head { font-family:var(--display); font-weight:700; font-size:.82rem;
   letter-spacing:.08em; text-transform:uppercase; color:var(--ink);
@@ -58,12 +58,12 @@
 .pf-row .pf-name { font-family:var(--mono); font-size:.8rem; color:var(--ink);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .pf-row .pf-name small { color:var(--muted); font-size:.68rem; display:block; line-height:1.1; }
-.pf-track { position:relative; height:14px; background:rgba(35,44,110,.07); }
+.pf-track { position:relative; height:14px; background:rgba(23,37,31,.07); }
 .pf-bar { position:absolute; top:0; bottom:0; left:0; background:var(--ink); }
 .pf-bar.neg { background:transparent; border:1.2px solid var(--muted); }
 .pf-row.hot .pf-name { font-weight:500; color:var(--art-accent-deep); }
-.pf-row.hot .pf-bar { background:var(--accent); box-shadow:2px 2px 0 rgba(35,44,110,.35); }
-.pf-row.hot .pf-bar.neg { background:rgba(244,51,37,.12); border-color:var(--accent); }
+.pf-row.hot .pf-bar { background:var(--accent); box-shadow:2px 2px 0 rgba(23,37,31,.35); }
+.pf-row.hot .pf-bar.neg { background:rgba(168,52,26,.12); border-color:var(--accent); }
 .pf-val { font-family:var(--mono); font-size:.8rem; text-align:right; color:var(--ink); }
 .pf-val.pos { color:#0c7c53; } .pf-val.neg { color:var(--art-accent-deep); }
 .pf-row.hot .pf-val { font-weight:500; }
@@ -71,7 +71,7 @@
   font-family:var(--mono); font-size:.62rem; color:var(--muted); padding-top:.15rem; }
 .pf-trio { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.9rem; }
 @media (max-width:900px){ .pf-trio { grid-template-columns:1fr; } }
-.pf-trio .pf-fig { box-shadow:4px 4px 0 rgba(35,44,110,.14); padding:.8rem .8rem .7rem; }
+.pf-trio .pf-fig { box-shadow:4px 4px 0 rgba(23,37,31,.14); padding:.8rem .8rem .7rem; }
 .pf-trio .pf-row { grid-template-columns:5.6rem 1fr 2.9rem; gap:.4rem; }
 .pf-trio .pf-val { font-size:.72rem; }
 .pf-trio .pf-award { display:block; width:max-content; margin:.18rem 0 0; }
@@ -96,7 +96,7 @@
 .pf-gauge-label { display:flex; justify-content:space-between; font-family:var(--mono);
   font-size:.68rem; color:var(--muted); margin-bottom:.2rem; }
 .pf-gauge-label b { color:var(--ink); font-weight:500; }
-.pf-gauge { position:relative; height:16px; background:rgba(35,44,110,.07); }
+.pf-gauge { position:relative; height:16px; background:rgba(23,37,31,.07); }
 .pf-gauge .fill { position:absolute; top:0; bottom:0; left:0; background:var(--accent); }
 .pf-gauge .tick { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); }
 .pf-gauge .tick.p90 { background:var(--ink); opacity:.45; }
@@ -104,7 +104,7 @@
 .pf-ledger { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
 @media (max-width:640px){ .pf-ledger { grid-template-columns:1fr; } }
 .pf-ledger-cell { border:1.5px solid var(--ink); padding:1rem 1.1rem; background:var(--paper); }
-.pf-ledger-cell.hot { background:rgba(244,51,37,.06); }
+.pf-ledger-cell.hot { background:rgba(168,52,26,.06); }
 .pf-big { font-family:var(--display); font-weight:800; font-size:2.6rem; line-height:1; color:var(--ink); }
 .pf-ledger-cell.hot .pf-big { color:var(--art-accent-deep); }
 .pf-big-sub { font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-top:.45rem; line-height:1.5; }
@@ -119,8 +119,7 @@
 <body class="theme-purgatory">
 
 <header class="mast">
-  <a class="wordmark" href="../">JT<span>E</span></a>
-  <span class="mast-tag">Every number here has an opinion.</span>
+  <a class="wordmark" href="../">JT<span> Esports</span></a>
   <a href="https://twitter.com/jt_esports" class="mast-x" target="_blank">Twitter / X ↗</a>
 </header>
 <nav>
@@ -141,23 +140,23 @@
     <svg class="pf-art" viewBox="0 0 1200 520" role="img" aria-label="Abstract riso print: a red spotlight beam cutting across a field of ink dots, one dot lit inside the beam">
       <defs>
         <pattern id="pf-half" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
-          <circle cx="6" cy="6" r="2.1" fill="#232c6e" opacity="0.22"/>
+          <circle cx="6" cy="6" r="2.1" fill="#17251f" opacity="0.22"/>
         </pattern>
         <pattern id="pf-half-fine" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
-          <circle cx="4" cy="4" r="1.2" fill="#232c6e" opacity="0.16"/>
+          <circle cx="4" cy="4" r="1.2" fill="#17251f" opacity="0.16"/>
         </pattern>
         <filter id="pf-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
           <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.17  0 0 0 0 0.43  0 0 0 0.05 0"/>
           <feComposite operator="over" in2="SourceGraphic"/></filter>
       </defs>
-      <rect width="1200" height="520" fill="#f1f0ea"/>
+      <rect width="1200" height="520" fill="#dde1d0"/>
       <rect width="1200" height="520" fill="url(#pf-half-fine)"/>
       <rect y="330" width="1200" height="190" fill="url(#pf-half)"/>
       <!-- misregistered beam: ink pass offset under the red pass -->
-      <polygon points="118,-20 208,-20 566,520 306,520" fill="#232c6e" opacity="0.28" transform="translate(9,4)"/>
-      <polygon points="118,-20 208,-20 566,520 306,520" fill="#f43325" opacity="0.82"/>
+      <polygon points="118,-20 208,-20 566,520 306,520" fill="#17251f" opacity="0.28" transform="translate(9,4)"/>
+      <polygon points="118,-20 208,-20 566,520 306,520" fill="#a8341a" opacity="0.82"/>
       <!-- the crowd: unlit ink dots along the floor -->
-      <g fill="#232c6e">
+      <g fill="#17251f">
         <circle cx="70"  cy="452" r="7"/><circle cx="132" cy="470" r="5.4"/><circle cx="187" cy="447" r="6.2"/>
         <circle cx="255" cy="468" r="4.6"/><circle cx="612" cy="455" r="6.6"/><circle cx="668" cy="472" r="4.8"/>
         <circle cx="731" cy="450" r="7.2"/><circle cx="795" cy="468" r="5.2"/><circle cx="852" cy="449" r="6"/>
@@ -165,12 +164,12 @@
         <circle cx="1096" cy="448" r="6.4"/><circle cx="1158" cy="466" r="4.6"/><circle cx="540" cy="470" r="4.2"/>
       </g>
       <!-- the one the beam finds: red pass misregistered off the ink ring -->
-      <circle cx="425" cy="452" r="16" fill="none" stroke="#232c6e" stroke-width="2.5"/>
-      <circle cx="430" cy="448" r="12.5" fill="#f43325"/>
-      <circle cx="425" cy="452" r="3.2" fill="#f1f0ea"/>
+      <circle cx="425" cy="452" r="16" fill="none" stroke="#17251f" stroke-width="2.5"/>
+      <circle cx="430" cy="448" r="12.5" fill="#a8341a"/>
+      <circle cx="425" cy="452" r="3.2" fill="#dde1d0"/>
       <!-- floor rule, double-struck -->
-      <rect x="40" y="492" width="1120" height="2.5" fill="#232c6e"/>
-      <rect x="44" y="497" width="1120" height="1.2" fill="#f43325" opacity="0.75"/>
+      <rect x="40" y="492" width="1120" height="2.5" fill="#17251f"/>
+      <rect x="44" y="497" width="1120" height="1.2" fill="#a8341a" opacity="0.75"/>
       <rect width="1200" height="520" filter="url(#pf-grain)" opacity="0.5" fill="none"/>
     </svg>
     <div class="am-kicker"><span class="am-tag">LCK</span><span class="am-tag">LEC</span><span class="am-tag">LCS</span><span>Player spotlights · 2026</span></div>
@@ -462,7 +461,7 @@
 
 <footer>
   <div class="footer-left">
-    <a class="footer-logo" href="../">JT<span>E</span></a>
+    <a class="footer-logo" href="../">JT<span> Esports</span></a>
     <span class="footer-note">The CAR Index · empirical pro-League analysis</span>
   </div>
   <ul>

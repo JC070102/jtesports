@@ -40,15 +40,14 @@
 <link rel="stylesheet" href="../sp1.css?v=sp3">
 <link rel="stylesheet" href="../article.css?v=sp3">
 <link rel="stylesheet" href="../dissect.css?v=sp3">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Alegreya+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body class="theme-vitality">
 
 <header class="mast">
-  <a class="wordmark" href="../">JT<span>E</span></a>
-  <span class="mast-tag">Every number here has an opinion.</span>
+  <a class="wordmark" href="../">JT<span> Esports</span></a>
   <a href="https://twitter.com/jt_esports" class="mast-x" target="_blank">Twitter / X ↗</a>
 </header>
 <nav>
@@ -197,7 +196,7 @@
 
 <footer>
   <div class="footer-left">
-    <a class="footer-logo" href="../">JT<span>E</span></a>
+    <a class="footer-logo" href="../">JT<span> Esports</span></a>
     <span class="footer-note">The CAR Index · empirical pro-League analysis</span>
   </div>
   <ul>
@@ -214,7 +213,7 @@
 window.addEventListener('DOMContentLoaded', function () {
   var CSV  = 'https://raw.githubusercontent.com/JC070102/CARmodel/refs/heads/main/site_players.csv';
   var GOLD = '#c9962e', INK = '#17130b', MUTE = '#8b8270', POS = '#2f7a4c', RED = '#c2302a', GRID = 'rgba(23,19,11,0.08)';
-  var FONT = 'DM Mono, monospace';
+  var FONT = 'Alegreya Sans, monospace';
   if (typeof Papa === 'undefined' || typeof Plotly === 'undefined') return;
 
   function num(v) { var n = Number(v); return isFinite(n) ? n : null; }

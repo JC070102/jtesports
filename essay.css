@@ -164,7 +164,7 @@
 /* ── STAT BLOCK ── */
 .essay-stat-block {
   margin: 2rem 0;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Alegreya Sans', monospace;
 }
 
 .stat-wrap {
@@ -261,7 +261,7 @@
   justify-content: space-between;
   font-size: 11px;
   color: #7a7670;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Alegreya Sans', monospace;
 }
 
 /* ── YOUTUBE EMBED ── */
