@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="style.css?v=sp4">
 <link rel="stylesheet" href="sp1.css?v=sp4">
 <link rel="stylesheet" href="dissect.css?v=sp4">
-<link rel="stylesheet" href="assets/atlas.css?v=1">
+<link rel="stylesheet" href="assets/atlas.css?v=2">
 <style>
 .spot-cta { display:inline-block; font-family:var(--display); font-weight:700; font-size:.95rem;
   color:var(--paper); background:var(--ink); border:1.5px solid var(--ink); padding:.65rem 1.2rem;
@@ -58,7 +58,7 @@
 .dsx-band-note { font-family:var(--mono); font-size:.7rem; color:var(--muted); }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script defer src="/assets/survey.js?v=1"></script>
+<script defer src="/assets/survey.js?v=2"></script>
 <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
@@ -69,12 +69,14 @@
 </header>
 <nav>
   <ul>
-    <li><a href="/" data-nav="home" onclick="showPage('home'); return false;">Home</a></li>
-    <li><a href="/index/" data-nav="car" onclick="showPage('car'); return false;">Index</a></li>
-    <li><a href="/charts/" data-nav="charts" onclick="showPage('charts'); return false;">Charts</a></li>
+    <li><a href="/" data-nav="home" onclick="showPage('home'); return false;">Deaths</a></li>
+    <li><a href="/#players" data-nav="players" onclick="showPage('home'); document.getElementById('players').scrollIntoView(); return false;">Players</a></li>
+    <li><a href="/#method" data-nav="method" onclick="showPage('home'); document.getElementById('method').scrollIntoView(); return false;">Method</a></li>
     <li><a href="/stories/" data-nav="archive" onclick="showPage('archive'); return false;">Stories</a></li>
-    <li><a href="/what-is-car/" data-nav="explainer" onclick="showPage('explainer'); return false;">What is CAR</a></li>
     <li><a href="/about/" data-nav="about" onclick="showPage('about'); return false;">About</a></li>
+    <li><a class="nav-car" href="/index/" data-nav="car" onclick="showPage('car'); return false;">CAR Index</a></li>
+    <li><a class="nav-car" href="/charts/" data-nav="charts" onclick="showPage('charts'); return false;">Charts</a></li>
+    <li><a class="nav-car" href="/what-is-car/" data-nav="explainer" onclick="showPage('explainer'); return false;">What is CAR</a></li>
   </ul>
 </nav>
 
@@ -83,61 +85,45 @@
 <div class="page active" id="page-home">
 
   <div class="sv" id="survey">
-  <div class="sv-grid">
-    <div class="sv-plate">
-      <div class="sv-frame"><canvas id="sv-map" role="img" aria-label="Terrain map of Summoner's Rift with contour lines where deaths gather"></canvas></div>
-      <div class="sv-ctl">
-        <output id="sv-time" for="sv-t">8:00</output>
-        <input id="sv-t" type="range" min="2.5" max="37.5" step="0.25" value="8" aria-label="Game clock in minutes">
-        <div class="sv-pick" data-pick="label" role="group" aria-label="Kind of death"></div>
-        <div class="sv-pick" data-pick="role" role="group" aria-label="Role"></div>
-        <div id="sv-read" class="sv-lab">Point at the map to read an area.</div>
-      </div>
+  <section class="sv-board">
+    <div class="sv-stage">
+      <canvas id="sv-map" role="img" aria-label="Fogged map of Summoner's Rift. Each placed ward reveals the deaths recorded inside its sight."></canvas>
+      <div class="sv-clock" id="sv-clock" role="group" aria-label="Game clock, in five-minute steps"></div>
     </div>
-    <div class="sv-col">
-      <section data-t="8">
-        <h1>Where professional players died in 2026</h1>
-        <p>1,054 professional games, 14 January to 22 August. 30,456 deaths, placed where the kill happened. The rings close in where they gather.</p>
-        <p>Scroll, or drag the clock, to move through a game.</p>
-        <div class="sv-lab">Worlds is not included</div>
-      </section>
-      <section data-t="9"><h2>Before 14:00</h2><p>A player dies 1.50 times per 30 minutes in this part of the game. About half of these are solo mistakes, with no other death nearby.</p></section>
-      <section data-t="19"><h2>14:00 to 25:00</h2><p>The rate doubles to 3.01. Accepted costs, deaths traded back or paid for an objective, become a visible share.</p></section>
-      <section data-t="31"><h2>After 25:00</h2><p>The rate reaches 4.37. The first death of a fight is three times as frequent as it was before 14:00.</p></section>
+    <div class="sv-side">
+      <h1>Where professional players died in 2026</h1>
+      <p>30,456 deaths from 1,054 professional games, 14 January to 22 August. Click the map to place a ward and read what happened in its sight. <span id="sv-scale"></span></p>
+      <div class="sv-spots" id="sv-spots" role="group" aria-label="Place a ward at a landmark"></div>
+      <div id="sv-wards" aria-live="polite"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="sv-wide" id="sorting">
-    <h2>Four kinds of death</h2>
-    <p>Each death gets one label, from time, place, side and objectives. Who won and what it cost do not decide it.</p>
-    <div class="sv-kinds">
-      <div><canvas data-k="solo" role="img" aria-label="One death with no other near it"></canvas><h3>Solo mistake</h3><p>No other death nearby, or a player pushing further after their side had already lost someone.</p><p class="sv-lab" data-n="solo"></p></div>
-      <div><canvas data-k="opening" role="img" aria-label="The first death of a fight"></canvas><h3>Opening mistake</h3><p>The first death on a side in a fight. This is the less certain of the two mistake labels.</p><p class="sv-lab" data-n="opening"></p></div>
-      <div><canvas data-k="shared" role="img" aria-label="Later deaths in a lost fight"></canvas><h3>Shared loss</h3><p>The other deaths in a lost fight. They are not charged to one player.</p><p class="sv-lab" data-n="shared"></p></div>
-      <div><canvas data-k="accepted" role="img" aria-label="A death beside an objective"></canvas><h3>Accepted cost</h3><p>A death traded back, or one while leaving a Baron or dragon the team had just taken.</p><p class="sv-lab" data-n="accepted"></p></div>
+  <section class="sv-wide" id="players">
+    <h2>Players</h2>
+    <p>Ten games or more. Select a column heading to sort. These figures describe these games and are not a skill ranking.</p>
+    <div class="sv-filters">
+      <select id="sv-league" aria-label="League"><option value="main">All five leagues</option><option>LCK</option><option>LEC</option><option>LCS</option><option>LCP</option><option>CBLOL</option></select>
+      <select id="sv-role" aria-label="Role"><option value="all">All roles</option><option value="top">Top</option><option value="jungle">Jungle</option><option value="mid">Mid</option><option value="bottom">Bot</option><option value="support">Support</option></select>
+      <input type="search" id="sv-q" placeholder="Player or team" aria-label="Find a player or team">
     </div>
-    <p class="sv-lab">These rules were written from a set of video rulings and have not been checked independently. The records hold kill positions, not player movement, vision or comms, so “solo” means no other death nearby, not that no teammate was close.</p>
-  </div>
+    <div class="sv-scroll"><table><thead><tr id="sv-head"></tr></thead><tbody id="sv-rows"></tbody></table></div>
+    <button type="button" id="sv-more" hidden></button>
+  </section>
 
-  <div class="sv-wide" id="findings">
+  <section class="sv-wide" id="findings">
     <h2>Across the leagues</h2>
     <div class="sv-figs">
-      <div><h3>Solo and opening, by role</h3><p>Top laners make solo mistakes 1.44 times as often as the other roles; bot laners 0.74 times. Junglers make opening mistakes 1.35 times as often.</p></div>
       <div><h3>Deaths per 30 minutes, by role</h3><div id="sv-roles"></div></div>
-      <div><h3>After 25:00 compared with before 14:00</h3><div id="sv-late"></div><p class="sv-lab">How many times more frequent each kind becomes.</p></div>
+      <div><h3>By part of the game</h3><div id="sv-phases"></div></div>
       <div><h3>What follows a death</h3><p id="sv-follow"></p></div>
     </div>
-  </div>
+  </section>
 
-  <div class="sv-wide" id="players">
-    <h2>Players</h2>
-    <p>LCK, LEC, LCS, LCP and CBLOL, ten games or more. The list starts from plain deaths per 30 minutes, which repeats better between two random halves of the games than any label here. The strip shows each player's rate, its likely range and the average for their role. These figures describe these games. They are not a skill ranking.</p>
-    <input type="search" id="sv-q" placeholder="Find a player or team" aria-label="Find a player or team">
-    <div class="sv-pick" data-pick="prole" role="group" aria-label="Role"></div>
-    <div class="sv-pick" data-pick="plabel" role="group" aria-label="Kind of death shown"></div>
-    <div class="sv-scroll"><table><thead><tr><th>Player</th><th>Role</th><th>Games</th><th>Deaths per 30</th><th id="sv-lh">Solo per 30</th><th>Range, with role average</th></tr></thead><tbody id="sv-rows"></tbody></table></div>
-    <p class="sv-lab">Event records come from Tabesports; game state comes from Riot's live stats feed.</p>
-  </div>
+  <section class="sv-wide" id="method">
+    <h2>What the records hold</h2>
+    <p>Kill positions and times, sides and objectives. They do not hold player movement, vision or comms. Worlds is not included. Event records come from Tabesports; game state comes from Riot's live stats feed.</p>
+    <!--metric-->
+  </section>
   </div>
 
   <div class="section-header">
@@ -172,91 +158,8 @@
     </div>
   </div>
 
-  <div class="dsx-band">
-    <span class="dsx-band-label">The Dissection · MSI 2026</span>
-    <span class="dsx-band-note">the standing event autopsy, built from tournament games alone</span>
-  </div>
-
-  <section class="dsx-hero">
-    <div class="dsx-hero-main">
-      <p class="dsx-kicker">The Dissection</p>
-      <h1 class="dsx-hed">MSI 2026,<br>laid <em>open.</em></h1>
-      <p class="dsx-dek">Fifteen days, 71 games, 11 teams. Every chart on this page is built from
-      MSI games alone: no domestic form carried in, no reputations, no benefit of the doubt.</p>
-      <div class="dsx-facts">
-        <div class="dsx-fact">
-          <span class="dsx-fact-k">Champions</span>
-          <span class="dsx-fact-v">Hanwha Life Esports</span>
-          <span class="dsx-fact-s">3-2 over Bilibili Gaming in the July 12 final</span>
-        </div>
-        <div class="dsx-fact">
-          <span class="dsx-fact-k">Best on a losing side</span>
-          <span class="dsx-fact-v">Hizto</span>
-          <span class="dsx-fact-s">+34.6 CAR while Team Secret Whales went out at 3-7, the rating a result sheet hides</span>
-        </div>
-        <div class="dsx-fact">
-          <span class="dsx-fact-k">The data's MVP</span>
-          <span class="dsx-fact-v">Peyz</span>
-          <span class="dsx-fact-s">T1 ADC, the highest MSI-only CAR of the tournament</span>
-        </div>
-      </div>
-    </div>
-    <figure class="dsx-featured" id="dsx-featured">
-      <div class="dsx-featured-radar" id="dsx-featured-radar"></div>
-      <figcaption class="dsx-featured-cap" id="dsx-featured-cap"></figcaption>
-    </figure>
-  </section>
-
-  <section class="dsx-roles">
-    <div class="dsx-roles-head">
-      <h2 class="dsx-h2">Best and worst, role by role</h2>
-      <p class="dsx-p">Each radar is the player's shape against the rest of his role at MSI:
-      the outer ring is two standard deviations above the field, the middle ring is the field's average.
-      The axes are the components of that role's CAR formula, so this is the same model the
-      index runs, pointed at fifteen days of games instead of a season.</p>
-    </div>
-    <div class="dsx-role-grid" id="dsx-role-grid">
-      <p class="dsx-loading">Loading the MSI dataset…</p>
-    </div>
-  </section>
-
-  <section class="dsx-board">
-    <div class="dsx-board-head">
-      <h2 class="dsx-h2">The full field, ranked</h2>
-      <p class="dsx-p">Ranked by MSI-only CAR, minimum 4 games: the top ten, then the bottom five.
-      A rank here is a claim about these fifteen days, nothing more, and nothing less.
-      The middle of the pack lives in the CSV below.</p>
-    </div>
-    <div class="dsx-board-table" id="dsx-board-table"></div>
-    <p class="dsx-board-foot">Built from the Oracle's Elixir per-game refresh, MSI slice.
-      <a class="dsx-link" href="data/msi2026_players.csv" download>Download the computed dataset</a>
-      or <a class="dsx-link" href="data/msi2026_per_game.csv" download>the raw per-game rows</a>.</p>
-  </section>
-
-
-  <div class="about-band">
-    <div class="about-left">
-      <h2 class="about-hed">Underreported stories,<br><em>surfaced by the data.</em></h2>
-      <div class="about-body">
-        <p>JTE is an independent analytics publication for professional League of Legends, built around the CAR Index, a composite, replacement-relative score of player value. The numbers find what conventional coverage misses; the writing explains why it happened.</p>
-        <p>Every gap between the record and a player's established level is a built-in narrative: expectation versus reality. Arguments are built to hold up, not to be agreeable.</p>
-      </div>
-    </div>
-    <div class="about-right">
-      <div class="about-scope-label">What the index surfaces</div>
-      <ul class="scope-list">
-        <li class="scope-item">Raw CAR vs pCAR, splits above or below a player's level</li>
-        <li class="scope-item">Carry pool, damage share over gold share</li>
-        <li class="scope-item">Teams beating (or trailing) their roster</li>
-        <li class="scope-item">Career trajectories &amp; crossovers</li>
-        <li class="scope-item">Replacement-floor &amp; regional parity drift</li>
-      </ul>
-    </div>
-  </div>
-
 </div>
 
-<!-- WRITING / ARCHIVE PAGE -->
 <div class="page" id="page-archive">
   <div class="archive-header">
     <h1 class="archive-hed">Stories</h1>
@@ -399,6 +302,87 @@
     </div>
   </div>
 
+  <div class="dsx-band">
+    <span class="dsx-band-label">The Dissection · MSI 2026</span>
+    <span class="dsx-band-note">the standing event autopsy, built from tournament games alone</span>
+  </div>
+
+  <section class="dsx-hero">
+    <div class="dsx-hero-main">
+      <p class="dsx-kicker">The Dissection</p>
+      <h1 class="dsx-hed">MSI 2026,<br>laid <em>open.</em></h1>
+      <p class="dsx-dek">Fifteen days, 71 games, 11 teams. Every chart on this page is built from
+      MSI games alone: no domestic form carried in, no reputations, no benefit of the doubt.</p>
+      <div class="dsx-facts">
+        <div class="dsx-fact">
+          <span class="dsx-fact-k">Champions</span>
+          <span class="dsx-fact-v">Hanwha Life Esports</span>
+          <span class="dsx-fact-s">3-2 over Bilibili Gaming in the July 12 final</span>
+        </div>
+        <div class="dsx-fact">
+          <span class="dsx-fact-k">Best on a losing side</span>
+          <span class="dsx-fact-v">Hizto</span>
+          <span class="dsx-fact-s">+34.6 CAR while Team Secret Whales went out at 3-7, the rating a result sheet hides</span>
+        </div>
+        <div class="dsx-fact">
+          <span class="dsx-fact-k">The data's MVP</span>
+          <span class="dsx-fact-v">Peyz</span>
+          <span class="dsx-fact-s">T1 ADC, the highest MSI-only CAR of the tournament</span>
+        </div>
+      </div>
+    </div>
+    <figure class="dsx-featured" id="dsx-featured">
+      <div class="dsx-featured-radar" id="dsx-featured-radar"></div>
+      <figcaption class="dsx-featured-cap" id="dsx-featured-cap"></figcaption>
+    </figure>
+  </section>
+
+  <section class="dsx-roles">
+    <div class="dsx-roles-head">
+      <h2 class="dsx-h2">Best and worst, role by role</h2>
+      <p class="dsx-p">Each radar is the player's shape against the rest of his role at MSI:
+      the outer ring is two standard deviations above the field, the middle ring is the field's average.
+      The axes are the components of that role's CAR formula, so this is the same model the
+      index runs, pointed at fifteen days of games instead of a season.</p>
+    </div>
+    <div class="dsx-role-grid" id="dsx-role-grid">
+      <p class="dsx-loading">Loading the MSI dataset…</p>
+    </div>
+  </section>
+
+  <section class="dsx-board">
+    <div class="dsx-board-head">
+      <h2 class="dsx-h2">The full field, ranked</h2>
+      <p class="dsx-p">Ranked by MSI-only CAR, minimum 4 games: the top ten, then the bottom five.
+      A rank here is a claim about these fifteen days, nothing more, and nothing less.
+      The middle of the pack lives in the CSV below.</p>
+    </div>
+    <div class="dsx-board-table" id="dsx-board-table"></div>
+    <p class="dsx-board-foot">Built from the Oracle's Elixir per-game refresh, MSI slice.
+      <a class="dsx-link" href="data/msi2026_players.csv" download>Download the computed dataset</a>
+      or <a class="dsx-link" href="data/msi2026_per_game.csv" download>the raw per-game rows</a>.</p>
+  </section>
+
+
+  <div class="about-band">
+    <div class="about-left">
+      <h2 class="about-hed">Underreported stories,<br><em>surfaced by the data.</em></h2>
+      <div class="about-body">
+        <p>JTE is an independent analytics publication for professional League of Legends, built around the CAR Index, a composite, replacement-relative score of player value. The numbers find what conventional coverage misses; the writing explains why it happened.</p>
+        <p>Every gap between the record and a player's established level is a built-in narrative: expectation versus reality. Arguments are built to hold up, not to be agreeable.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-scope-label">What the index surfaces</div>
+      <ul class="scope-list">
+        <li class="scope-item">Raw CAR vs pCAR, splits above or below a player's level</li>
+        <li class="scope-item">Carry pool, damage share over gold share</li>
+        <li class="scope-item">Teams beating (or trailing) their roster</li>
+        <li class="scope-item">Career trajectories &amp; crossovers</li>
+        <li class="scope-item">Replacement-floor &amp; regional parity drift</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <!-- SHARE CARD PREVIEW -->
@@ -416,6 +400,8 @@
       <span class="sc-status" id="sc-status"></span>
     </div>
   </div>
+
+
 </div>
 
 <!-- CHARTS PAGE -->

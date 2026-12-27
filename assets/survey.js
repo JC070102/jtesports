@@ -2,8 +2,11 @@
 'use strict';
 const root=document.getElementById('survey'); if(!root) return;
 const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion: reduce)');
-const LABELS=[['all','All deaths'],['solo','Solo'],['opening','Opening'],['shared','Shared'],['accepted','Accepted']];
-const ROLES=[['all','All roles'],['top','Top'],['jungle','Jungle'],['mid','Mid'],['bottom','Bot'],['support','Support']];
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const ROLES=[['top','Top'],['jungle','Jungle'],['mid','Mid'],['bottom','Bot'],['support','Support']];
+const roleName=Object.fromEntries(ROLES);
+const BINS=['0–5','5–10','10–15','15–20','20–25','25–30','30–35','35+'];
+const R=.105, MAX=3, SPOTS={Dragon:[.665,.68],Baron:[.335,.32],Mid:[.5,.5],'Top lane':[.1,.22],'Bot lane':[.78,.9]};
 let seed=5; const rnd=()=>(seed=seed*48271%2147483647)/2147483647;
 
 /* ---------- terrain ---------- */
@@ -32,91 +35,103 @@ function terrain(s){const cv=document.createElement('canvas');cv.width=cv.height
   c.font=`italic ${s*.028}px Alegreya,serif`;c.textAlign='center';c.fillText(n,(x+ox)*s,(y+oy)*s)});
  return cv}
 
-/* ---------- map ---------- */
-const map=$('sv-map'),ctx=map.getContext('2d'),slider=$('sv-t'),out=$('sv-time'),read=$('sv-read');
-let S=0,base,now=8,goal=8,raf=0,probe=null,data=null;
-const pick={label:'all',role:'all'};
-const N=96;
-/* data.counts[label][5-minute bin][cell]; data.counts_by_role[role][label][phase][cell]. Cell 0 is bottom left. */
-const MID=[2.5,7.5,12.5,17.5,22.5,27.5,32.5,37.5];
-function field(){const n=data.grid,g=new Float32Array(n*n);
- const add=(cells,w)=>{for(let c=0;c<n*n;c++){const v=cells[c];if(v)g[(n-1-(c/n|0))*n+c%n]+=w*v}};
- if(pick.role==='all')data.counts[pick.label].forEach((cells,b)=>{const u=(MID[b]-now)/3.2,w=Math.exp(-u*u);if(w>.02)add(cells,w/data.game_minutes_at_risk[b])});
- else{const p=now<14?0:now<25?1:2;add(data.counts_by_role[pick.role][pick.label][p],1/data.game_minutes_at_risk_by_phase[p])}
- return g}
-function smooth(g){const f=new Float32Array(N*N),n=data.grid,r=Math.ceil(N/n*2.4),sig=N/n*.8;
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const v=g[j*n+i];if(!v)continue;const cx=(i+.5)/n*(N-1),cy=(j+.5)/n*(N-1);
-  for(let y=Math.max(0,cy-r|0);y<Math.min(N,cy+r+1);y++)for(let x=Math.max(0,cx-r|0);x<Math.min(N,cx+r+1);x++)f[y*N+x]+=v*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*sig*sig))}
- return f}
-function draw(){const m=Math.floor(now),sec=String(Math.round((now-m)*60)%60).padStart(2,'0');out.textContent=m+':'+sec;
- if(!S)return;ctx.clearRect(0,0,S,S);ctx.drawImage(base,0,0);if(!data)return;
- const g=field(),f=smooth(g),k=S/(N-1);let max=0;for(const v of f)if(v>max)max=v;if(!max)return;
- [.08,.16,.27,.4,.55,.72,.88].forEach((lv,q)=>{const L=lv*max;ctx.beginPath();
-  for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const v=[f[y*N+x],f[y*N+x+1],f[y*N+x+N+1],f[y*N+x+N]],c=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]],hit=[];
-   for(let e=0;e<4;e++){const n=(e+1)%4;if((v[e]>L)!==(v[n]>L)){const t=(L-v[e])/(v[n]-v[e]);hit.push([(c[e][0]+(c[n][0]-c[e][0])*t)*k,(c[e][1]+(c[n][1]-c[e][1])*t)*k])}}
-   for(let h=0;h+1<hit.length;h+=2){ctx.moveTo(...hit[h]);ctx.lineTo(...hit[h+1])}}
-  if(q<4){ctx.fillStyle='transparent'}ctx.strokeStyle=`rgba(168,52,26,${.4+q*.1})`;ctx.lineWidth=S/900*(1+q*.4);ctx.stroke()});
- if(probe){ctx.setLineDash([4,4]);ctx.strokeStyle='#17251f';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(probe[0]*S,probe[1]*S,.08*S,0,7);ctx.stroke();ctx.setLineDash([]);
-  let inn=0,all=0;g.forEach((v,x)=>{if(!v)return;all+=v;const i=(x%data.grid+.5)/data.grid,j=((x/data.grid|0)+.5)/data.grid;if(Math.hypot(i-probe[0],j-probe[1])<.08)inn+=v});
-  read.textContent=`${area(...probe)}: ${all?Math.round(100*inn/all):0}% of the deaths shown, ${pick.role==='all'?'around '+out.textContent:['before 14:00','from 14:00 to 25:00','after 25:00'][now<14?0:now<25?1:2]}`}}
-function area(x,y){if(Math.hypot(x-.335,y-.32)<.09)return'Baron area';if(Math.hypot(x-.665,y-.68)<.09)return'Dragon area';
- if(Math.hypot(x-.09,y-.91)<.16)return'Own base';if(Math.hypot(x-.91,y-.09)<.16)return'Enemy base';
- if(segd(x,y,.09,.91,.91,.09)<.06)return'Mid lane';if(x<.17||y<.17)return'Top lane';if(x>.83||y>.83)return'Bottom lane';
- if(riverD(x,y)<.06)return'River';return x+y<1?'Own half jungle':'Enemy half jungle'}
-function go(t){goal=t;slider.value=t;if(still.matches){now=t;draw();return}if(!raf)raf=requestAnimationFrame(step)}
-function step(){now+=(goal-now)*.14;if(Math.abs(goal-now)<.05)now=goal;draw();raf=now===goal?0:requestAnimationFrame(step)}
+/* ---------- the warded map ---------- */
+const map=$('sv-map'),ctx=map.getContext('2d');
+let S=0,base,dark,data=null,bin=-1,timer=0,drag=-1;
+let wards=[SPOTS.Dragon.slice()];
+/* counts[label][5-minute bin][cell]; cell 0 is bottom left */
+function cells(label){const n=data.grid,g=new Float32Array(n*n);
+ data.counts[label].forEach((c,b)=>{if(bin<0||bin===b)for(let i=0;i<n*n;i++)g[(n-1-(i/n|0))*n+i%n]+=c[i]});return g}
+const centre=i=>[(i%data.grid+.5)/data.grid,((i/data.grid|0)+.5)/data.grid];
+const inside=(i,w)=>{const [x,y]=centre(i);return Math.hypot(x-w[0],y-w[1])<R};
+function fogged(s,src){const cv=document.createElement('canvas');cv.width=cv.height=s;const c=cv.getContext('2d');c.drawImage(src,0,0);
+ c.fillStyle='rgba(18,31,30,.78)';c.fillRect(0,0,s,s);return cv}
+function draw(){if(!S)return;ctx.clearRect(0,0,S,S);ctx.drawImage(dark,0,0);
+ const g=data?cells('all'):null,n=data&&data.grid;
+ if(g){let max=0;for(const v of g)if(v>max)max=v;
+  g.forEach((v,i)=>{if(!v)return;const [x,y]=centre(i),r=S/n*1.25,a=Math.min(.85,Math.sqrt(v/max));
+   const gr=ctx.createRadialGradient(x*S,y*S,0,x*S,y*S,r);gr.addColorStop(0,`rgba(232,110,70,${a*.75})`);gr.addColorStop(1,'rgba(232,110,70,0)');
+   ctx.fillStyle=gr;ctx.fillRect(x*S-r,y*S-r,2*r,2*r)})}
+ wards.forEach((w,k)=>{ctx.save();ctx.beginPath();ctx.arc(w[0]*S,w[1]*S,R*S,0,7);ctx.clip();ctx.drawImage(base,0,0);
+  if(g){seed=17;const per=bin<0?20:3,a=S*.0045;ctx.strokeStyle='#8f2b14';ctx.lineWidth=Math.max(1.2,S/700);ctx.beginPath();
+   g.forEach((v,i)=>{const [x,y]=centre(i);for(let m=0;m<Math.round(v/per);m++){const px=(x+(rnd()-.5)/n)*S,py=(y+(rnd()-.5)/n)*S;
+    ctx.moveTo(px-a,py-a);ctx.lineTo(px+a,py+a);ctx.moveTo(px+a,py-a);ctx.lineTo(px-a,py+a)}});ctx.stroke()}
+  ctx.restore();
+  ctx.strokeStyle='#e9ebde';ctx.lineWidth=S/300;ctx.beginPath();ctx.arc(w[0]*S,w[1]*S,R*S,0,7);ctx.stroke();
+  ctx.fillStyle='#e9ebde';ctx.beginPath();ctx.arc(w[0]*S,w[1]*S,S*.022,0,7);ctx.fill();
+  ctx.fillStyle='#17251f';ctx.font=`800 ${S*.026}px Alegreya,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k+1,w[0]*S,w[1]*S+S*.002)})}
+function area([x,y]){if(Math.hypot(x-.335,y-.32)<.1)return'Baron area';if(Math.hypot(x-.665,y-.68)<.1)return'Dragon area';
+ if(Math.hypot(x-.09,y-.91)<.18)return'Own base';if(Math.hypot(x-.91,y-.09)<.18)return'Enemy base';
+ if(segd(x,y,.09,.91,.91,.09)<.07)return'Mid lane';if(x<.18||y<.18)return'Top lane';if(x>.82||y>.82)return'Bottom lane';
+ if(riverD(x,y)<.07)return'River';return x+y<1?'Own half jungle':'Enemy half jungle'}
+const num=v=>Math.round(v).toLocaleString('en-US');
+function sight(w){const n=data.grid,all=cells('all');let mine=0,tot=0;all.forEach((v,i)=>{tot+=v;if(inside(i,w))mine+=v});
+ const flip=i=>(n-1-(i/n|0))*n+i%n;
+ const time=data.counts.all.map((c,b)=>{let s=0;c.forEach((v,i)=>{if(v&&inside(flip(i),w))s+=v});return s/data.game_minutes_at_risk[b]});
+ const roles=ROLES.map(([k,t])=>{let s=0;data.counts_by_role[k].all.forEach(c=>c.forEach((v,i)=>{if(v&&inside(flip(i),w))s+=v}));return[t,s]});
+ return{mine,tot,time,roles}}
+function readouts(){const host=$('sv-wards');host.textContent='';if(!data)return;
+ wards.forEach((w,k)=>{const s=sight(w),card=el('article',null,'sv-ward'),top=s.roles.slice().sort((a,b)=>b[1]-a[1])[0],peak=s.time.indexOf(Math.max(...s.time));
+  const head=el('header');head.append(el('b',k+1),el('h3',area(w)));
+  const x=el('button','Remove');x.type='button';x.setAttribute('aria-label','Remove ward '+(k+1));x.onclick=()=>{wards.splice(k,1);refresh()};head.appendChild(x);
+  const big=el('p',null,'sv-big');big.append(el('strong',num(s.mine)),el('span',` deaths in sight, ${s.tot?(100*s.mine/s.tot).toFixed(1):0}% of ${bin<0?'the season':'minutes '+BINS[bin]}`));
+  const sp=el('div',null,'sv-spark'),mx=Math.max(...s.time)||1;sp.setAttribute('role','img');sp.setAttribute('aria-label','Deaths here by game minute, highest at minutes '+BINS[peak]);
+  s.time.forEach((v,b)=>{const i=el('i');i.style.height=Math.max(3,100*v/mx)+'%';if(b===bin)i.className='on';sp.appendChild(i)});
+  card.append(head,big,sp,el('p',s.mine?`Busiest at minutes ${BINS[peak]}. Most often a ${top[0].toLowerCase()} player dies here.`:'No deaths recorded here.','sv-lab'));host.appendChild(card)});
+ if(wards.length<MAX)host.appendChild(el('p',`Click the map to place a ward. ${MAX-wards.length} left.`,'sv-lab sv-hint'))}
+function refresh(){draw();readouts();$('sv-scale').textContent=`Each cross under a ward marks about ${bin<0?20:3} deaths.`}
 
-/* ---------- pictures of the four labels ---------- */
-function vignettes(){root.querySelectorAll('[data-k]').forEach(cv=>{const w=cv.width=cv.clientWidth*2,h=cv.height=w*.75;if(!w)return;const c=cv.getContext('2d'),k=cv.dataset.k;
- const off={solo:[.16,.04],opening:[.44,.42],shared:[.3,.3],accepted:[.52,.56]}[k];c.drawImage(terrain(w*3),off[0]*w*3,off[1]*w*3,w,h,0,0,w,h);
- const marks={solo:[[.5,.5,1]],opening:[[.36,.5,1],[.6,.56,0],[.66,.42,0]],shared:[[.34,.42,0],[.5,.48,1],[.58,.58,1],[.66,.46,1]],accepted:[[.36,.6,1],[.5,.5,0]]}[k];
- marks.forEach(([x,y,on],n)=>{const a=w*.03;c.strokeStyle=on?'#a8341a':'#17251f';c.lineWidth=w*.012;c.beginPath();c.moveTo(x*w-a,y*h-a);c.lineTo(x*w+a,y*h+a);c.moveTo(x*w+a,y*h-a);c.lineTo(x*w-a,y*h+a);c.stroke();
-  if(on&&(k==='solo'||n===0)){c.setLineDash([w*.015,w*.015]);c.lineWidth=w*.005;c.beginPath();c.arc(x*w,y*h,w*.2,0,7);c.stroke();c.setLineDash([])}})})}
+/* ---------- placing wards ---------- */
+const at=e=>{const r=map.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+map.addEventListener('pointerdown',e=>{const p=at(e);drag=wards.findIndex(w=>Math.hypot(w[0]-p[0],w[1]-p[1])<R*.6);
+ if(drag<0){if(wards.length===MAX)wards.shift();wards.push(p);drag=wards.length-1}map.setPointerCapture(e.pointerId);refresh()});
+map.addEventListener('pointermove',e=>{if(drag<0)return;wards[drag]=at(e);refresh()});
+['pointerup','pointercancel'].forEach(t=>map.addEventListener(t,()=>drag=-1));
+Object.entries(SPOTS).forEach(([n,p])=>{const b=el('button',n);b.type='button';b.onclick=()=>{if(wards.length===MAX)wards.shift();wards.push(p.slice());refresh()};$('sv-spots').appendChild(b)});
 
-/* ---------- controls ---------- */
-function group(name,list,state,key,then){const el=root.querySelector(`[data-pick="${name}"]`);
- list.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',state[key]===v);
-  b.addEventListener('click',()=>{state[key]=v;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));then()});el.appendChild(b)})}
-group('label',LABELS,pick,'label',draw);group('role',ROLES,pick,'role',draw);
+/* ---------- the game clock ---------- */
+function clock(){const host=$('sv-clock');host.textContent='';
+ const rate=data.counts.all.map((c,b)=>c.reduce((a,v)=>a+v,0)/data.game_minutes_at_risk[b]),mx=Math.max(...rate);
+ const play=el('button',timer?'Pause':'Play the game','sv-play');play.type='button';play.onclick=()=>timer?stop():start();
+ const all=el('button','Whole game','sv-all');all.type='button';all.setAttribute('aria-pressed',bin<0);all.onclick=()=>{stop();set(-1)};
+ host.append(play,all);
+ rate.forEach((v,b)=>{const k=el('button',null,'sv-min');k.type='button';k.setAttribute('aria-pressed',bin===b);k.setAttribute('aria-label',`Minutes ${BINS[b]}, ${v.toFixed(2)} deaths per game minute`);
+  const i=el('i');i.style.height=(100*v/mx)+'%';const w=el('span');w.appendChild(i);k.append(w,el('em',BINS[b]));k.onclick=()=>{stop();set(b)};host.appendChild(k)})}
+function set(b){bin=b;clock();refresh()}
+function start(){timer=setInterval(()=>{if(bin>=BINS.length-1){stop();return}set(bin+1)},still.matches?1800:1100);set(0)}
+function stop(){clearInterval(timer);timer=0;if(data)clock()}
 
 /* ---------- league figures ---------- */
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 function bars(host,rows,fmt){const max=Math.max(...rows.map(r=>r[1]));rows.forEach(([t,v])=>{const r=el('div',null,'sv-bar'),b=el('i');b.style.width=(100*v/max)+'%';if(v===max)b.className='hot';
  const w=el('span');w.appendChild(b);r.append(el('span',t),w,el('span',fmt(v)));host.appendChild(r)})}
-const name=Object.fromEntries(LABELS.concat(ROLES));
 function findings(F){
- root.querySelectorAll('[data-n]').forEach(p=>p.textContent=`${F.counts[p.dataset.n].toLocaleString('en-US')} deaths`);
- const tot={};F.role.filter(r=>r.label==='all').forEach(r=>tot[r.role]=r.value[0]);
- bars($('sv-roles'),ROLES.slice(1).map(([k,t])=>[t,tot[k]||0]),v=>v.toFixed(2));
- bars($('sv-late'),LABELS.map(([k,t])=>[t,F.late.find(r=>r.label===k).value[0]]),v=>v.toFixed(1)+'×');
- const v=F.vsRandom.find(r=>r.enemy_takes==='any').value[0];
+ bars($('sv-roles'),ROLES.map(([k,t])=>[t,F.role.find(r=>r.role===k&&r.label==='all').value[0]]),v=>v.toFixed(2));
+ bars($('sv-phases'),[['Before 14:00','before_14'],['14:00 to 25:00','14_to_25'],['After 25:00','after_25']].map(([t,k])=>[t,F.phase.find(r=>r.phase===k&&r.label==='all').value[0]]),v=>v.toFixed(2));
+ const v=F.vsRandom.find(r=>r.enemy_takes==='any'||!r.enemy_takes).value[0];
  $('sv-follow').textContent=`A death is followed within 90 seconds by an enemy tower, dragon or Baron ${Math.round(v*100)} percentage points more often than a random moment from the same part of a game. That is an association, not proof the death caused it.`}
 
-/* ---------- players ---------- */
-const view={prole:'all',plabel:'solo'},IDX={solo:4,opening:5,shared:6,accepted:7};let players=[];
-function strip([rate,lo,hi,avg],max){const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 170 16');s.setAttribute('class','sv-strip');s.setAttribute('aria-hidden','true');
- const X=v=>Math.max(1,Math.min(169,v/max*170));const add=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e)};
- const col='#4a5a50';add('line',{x1:X(avg),x2:X(avg),y1:0,y2:16,stroke:'#17251f','stroke-width':1});
- add('line',{x1:X(lo),x2:X(hi),y1:8,y2:8,stroke:col,'stroke-width':4,opacity:.55});add('circle',{cx:X(rate),cy:8,r:3.5,fill:col});return s}
-function table(){const q=$('sv-q').value.trim().toLowerCase(),i=IDX[view.plabel];
- const rows=players.filter(r=>(view.prole==='all'||r[1]===view.prole)&&r[0].toLowerCase().includes(q));
- const max=Math.max(...players.map(r=>r[i][2]))*1.05;
- $('sv-lh').textContent=name[view.plabel]+' per 30';
+/* ---------- player table ---------- */
+const COLS=[['p','Player'],['t','Team'],['l','League'],['r','Role'],['g','Games'],['d','Deaths per 30']];
+const view={league:'main',role:'all',q:'',key:'d',dir:1,all:false};let players={};
+function head(){const tr=$('sv-head');tr.textContent='';COLS.forEach(([k,t])=>{const th=el('th'),b=el('button',t);b.type='button';
+ if(view.key===k)th.setAttribute('aria-sort',view.dir>0?'ascending':'descending');
+ b.onclick=()=>{view.dir=view.key===k?-view.dir:(k==='g'?-1:1);view.key=k;table()};th.appendChild(b);tr.appendChild(th)})}
+function table(){head();const k=view.key,q=view.q;
+ const rows=(players[view.league]||[]).filter(r=>(view.role==='all'||r.r===view.role)&&(r.p+' '+r.t).toLowerCase().includes(q))
+  .sort((a,b)=>(typeof a[k]==='number'?a[k]-b[k]:String(a[k]).localeCompare(String(b[k])))*view.dir||a.d-b.d);
  const body=$('sv-rows');body.textContent='';
- rows.forEach(r=>{const x=r[i],tr=el('tr');tr.append(el('td',r[0]),el('td',name[r[1]]),el('td',r[2]),el('td',r[3].toFixed(2)),el('td',x[0].toFixed(2)));
-  const td=el('td');td.appendChild(strip(x,max));tr.append(td);body.appendChild(tr)})}
-group('prole',ROLES,view,'prole',table);group('plabel',LABELS.slice(1),view,'plabel',table);
-$('sv-q').addEventListener('input',table);
+ rows.slice(0,view.all?rows.length:20).forEach(r=>{const tr=el('tr');COLS.forEach(([c])=>tr.appendChild(el('td',c==='r'?roleName[r.r]:c==='d'?r.d.toFixed(2):r[c])));body.appendChild(tr)});
+ const more=$('sv-more');more.hidden=rows.length<=20;more.textContent=view.all?'Show the first 20':`Show all ${rows.length}`}
+$('sv-league').onchange=e=>{view.league=e.target.value;table()};
+$('sv-role').onchange=e=>{view.role=e.target.value;table()};
+$('sv-q').oninput=e=>{view.q=e.target.value.trim().toLowerCase();table()};
+$('sv-more').onclick=()=>{view.all=!view.all;table()};
 
 /* ---------- boot ---------- */
-function size(){if(!map.clientWidth)return;const s=Math.round(map.clientWidth*Math.min(devicePixelRatio||1,2));if(s!==S){S=map.width=map.height=s;base=terrain(s);draw()}vignettes()}
-slider.addEventListener('input',()=>{now=goal=+slider.value;draw()});
-function point(e){const r=map.getBoundingClientRect();probe=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];draw()}
-map.addEventListener('pointermove',point);map.addEventListener('pointerdown',point);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&scrollY>40)go(+e.target.dataset.t)}),{rootMargin:'-45% 0px -45% 0px'});
-root.querySelectorAll('[data-t]').forEach(s=>io.observe(s));
+function size(){if(!map.clientWidth)return;const s=Math.round(map.clientWidth*Math.min(devicePixelRatio||1,2));
+ if(s!==S){S=map.width=map.height=s;base=terrain(s);dark=fogged(s,base);draw()}}
 const get=f=>fetch('/assets/survey/'+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
-get('map.json').then(m=>{data=m;draw()}).catch(()=>{read.textContent='The map data did not load. Reload the page to try again.'});
+get('map.json').then(m=>{data=m;clock();refresh()}).catch(()=>{$('sv-wards').textContent='The map data did not load. Reload the page to try again.'});
 get('findings.json').then(findings).catch(()=>{});
 get('players.json').then(p=>{players=p;table()}).catch(()=>{});
 new ResizeObserver(size).observe(map);
