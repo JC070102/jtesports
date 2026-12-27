@@ -1994,7 +1994,6 @@
   /* §2, Stat-positioning (cohort scatter) state. First instance: LEC · 2026 · ADC,
      X = Damage Efficiency (z_DMG_GOLD_ratio), Y = Survival (z_neg_DTH). */
   let scatterState = { league: 'LEC', year: '2026', role: 'ADC', x: 'z_DMG_GOLD_ratio', y: 'z_neg_DTH' };
-  let scatterInit  = false;
 
   const CHART_META = {
     rawvsproj: {
@@ -2820,45 +2819,6 @@
     }
   }
 
-  /* The coordinate ledger: isolated side-lane deaths (see tools/coord_isolated_deaths.py). */
-  async function initCoordLedger() {
-    const dHost = document.getElementById('dsx-coord-deaths');
-    const pHost = document.getElementById('dsx-coord-picks');
-    if (!dHost || !pHost || typeof Papa === 'undefined') return;
-    try {
-      const res = await fetch('data/msi2026_isolated_deaths.csv?v=' + DSX_V);
-      if (!res.ok) throw new Error('fetch failed');
-      const rows = (Papa.parse(await res.text(), { header: true, dynamicTyping: true, skipEmptyLines: true }).data || [])
-        .filter(r => r && r.player);
-      const list = (items, cols) => `<table><thead><tr>${cols.map(c => `<th>${c.h}</th>`).join('')}</tr></thead><tbody>${
-        items.map(r => `<tr>${cols.map(c => `<td class="${c.cls || ''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-      const oHost = document.getElementById('dsx-coord-obj');
-      const qual = rows.filter(r => Number(r.gp) >= 6);
-      const deaths = qual.filter(r => r.side_deaths > 0).sort((a, b) => b.side_deaths_pg - a.side_deaths_pg).slice(0, 6);
-      const picks = qual.filter(r => r.side_picks > 0).sort((a, b) => b.side_picks_pg - a.side_picks_pg).slice(0, 6);
-      const obj = qual.filter(r => r.obj_setup_deaths > 0).sort((a, b) => b.obj_setup_deaths_pg - a.obj_setup_deaths_pg).slice(0, 6);
-      dHost.innerHTML = list(deaths, [
-        { h: 'Player', f: r => escapeHtml(r.player), cls: 'dsx-td-player' },
-        { h: 'Per game', f: r => Number(r.side_deaths_pg).toFixed(2), cls: 'dsx-val-neg' },
-        { h: 'Total', f: r => r.side_deaths },
-        { h: 'Top / Bot', f: r => `${r.side_top} / ${r.side_bot}` }
-      ]);
-      pHost.innerHTML = list(picks, [
-        { h: 'Player', f: r => escapeHtml(r.player), cls: 'dsx-td-player' },
-        { h: 'Per game', f: r => Number(r.side_picks_pg).toFixed(2), cls: 'dsx-val-pos' },
-        { h: 'Total', f: r => r.side_picks }
-      ]);
-      if (oHost) oHost.innerHTML = list(obj, [
-        { h: 'Player', f: r => escapeHtml(r.player), cls: 'dsx-td-player' },
-        { h: 'Per game', f: r => Number(r.obj_setup_deaths_pg).toFixed(2), cls: 'dsx-val-neg' },
-        { h: 'Total', f: r => r.obj_setup_deaths }
-      ]);
-    } catch (e) {
-      console.warn('Coordinate ledger unavailable:', e);
-      dHost.innerHTML = '<p class="dsx-loading">The coordinate ledger could not be loaded.</p>';
-    }
-  }
-
   /* Live count for the index strip once the CAR data resolves. */
   function renderIndexStrip() {
     const el = document.getElementById('dsx-index-count');
@@ -2880,7 +2840,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initCar();
     initDissection();
-    initCoordLedger();
   });
 </script>
 

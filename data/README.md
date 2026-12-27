@@ -46,7 +46,6 @@ table: median 4.1 CAR at 25+ GP, Chovy 50.6 -> 41.3, and the substitute rows gon
 | `oe_2026_per_game_filtered.csv` | The canonical domestic refresh artifact (CAR league set: LCK, LEC, LCS, LCP, CBLOL + development leagues). MSI / LPL / EWC are deliberately excluded by the refresh filter. | `newmodel/oe_refresh/per_game/2026_per_game_filtered.csv` |
 | `lpl_per_game.csv` | The LPL substrate, 2023-2026, full OE schema. OE's own LPL rows have no timeline data; the 2026 team rows carry a `golddiffat25` backfill from the tabesports.gg gold curves. Player-level timeline diffs (GD10/XPD10 etc.) remain null, which limits which CAR components LPL can support. | `newmodel/lpl_data/lpl_per_game.csv` |
 
-| `msi2026_isolated_deaths.csv` | Coordinate-based discipline ledger: isolated, uncompensated side-lane deaths past 20:00 (and picks secured), from the tabesports events substrate (68/71 MSI games carry coordinates). | Built by `tools/coord_isolated_deaths.py` |
 
 ## Rebuilding the event dataset
 

@@ -284,24 +284,6 @@ nav ul li a:hover:not(.nav-here) { background: var(--paper-2); color: var(--ink)
 .dsx-link:hover { color: var(--accent); }
 
 /* ── coordinate ledger ── */
-.dsx-coord-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 2.2rem;
-  align-items: start;
-}
-.dsx-coord-h {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.5rem;
-}
-.dsx-mono { font-family: var(--mono); }
-@media (max-width: 900px) {
-  .dsx-coord-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-}
 
 /* ── index strip (sits in the writing sidebar) ── */
 .dsx-index-strip {
